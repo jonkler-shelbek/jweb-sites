@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#171513">
+<title>JWeb Grill · Restaurant fictif, maquette de démonstration</title>
+<meta name="description" content="JWeb Grill est un restaurant fictif : maquette de site de restaurant réalisée par JWeb, avec une carte, des horaires et un accès de démonstration.">
+<link rel="stylesheet" href="vitrine.css">
+</head>
+<body id="haut">
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="i-fermer" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="lettrage" viewBox="-6 -6 1068 222">
+    <rect x="313" y="0" width="430" height="38" fill="#2B2825"/>
+    <text x="528" y="30" text-anchor="middle" textLength="396" font-family="Instrument Sans, sans-serif" font-weight="700" font-size="30" fill="#D9D3C6">RESTAURANT</text>
+    <g fill="#F3E7CF" font-family="Gloock, Georgia, serif" font-size="170">
+      <text x="0" y="180">JWEB</text>
+      <text x="1056" y="180" text-anchor="end">GRILL</text>
+    </g>
+    <g class="flamme" fill="#D9231B">
+      <g transform="translate(-162 60) scale(.75)">
+        <path d="M846 150C822 128 816 98 830 66C834 84 842 92 850 94C846 104 846 128 862 158C858 158 852 156 846 150Z"/>
+        <path d="M868 160C846 132 846 92 866 56C874 34 874 14 866 -6C892 14 906 44 900 76C894 104 876 128 880 158C876 160 872 160 868 160Z"/>
+        <path d="M888 156C886 132 900 112 910 92C918 76 920 58 914 40C936 62 944 92 932 122C924 140 908 152 888 156Z"/>
+      </g>
+    </g>
+  </symbol>
+</svg>
+<a class="evitement" href="#carte">Aller à la carte</a>
+
+<div class="facade">
+  <nav class="haut" aria-label="Navigation principale">
+    <a href="#carte">La carte</a>
+    <a href="#venir">Venir</a>
+    <a class="haut-tel" href="#demonstration">01 99 00 00 00</a>
+  </nav>
+  <h1><span class="lecteur">JWeb Grill, restaurant de grillades fictif</span><svg class="enseigne" viewBox="-6 -6 1068 222" aria-hidden="true"><use href="#lettrage"/></svg></h1>
+</div>
+
+<main>
+<section class="vitrine" aria-label="L’essentiel pour venir">
+  <figure class="vitrine-photo">
+    <img src="images/adana-presentation.jpg" width="1536" height="1024" alt="Brochette d’agneau haché sur galette, oignons au sumac, piment et tomate grillés, avec une salle de restaurant et un gril flous à l’arrière-plan (image d’illustration)." fetchpriority="high">
+  </figure>
+  <div class="ticket">
+    <dl class="reperes">
+      <div><dt>Adresse</dt><dd>12 rue de l’Exemple, Votre Ville</dd></div>
+      <div><dt>Horaires</dt><dd>Tous les jours, 12 h – 22 h <span id="etat" class="etat"></span></dd></div>
+      <div><dt>Service</dt><dd>Sur place, à emporter, en livraison</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn btn-plein" href="#demonstration">Commander en livraison <small>lien de démonstration</small></a>
+      <a class="btn btn-ligne" href="#demonstration">Réserver une table <small>au 01 99 00 00 00</small></a>
+      <a class="btn btn-ligne" href="#demonstration">Itinéraire <small>plan de démonstration</small></a>
+    </div>
+  </div>
+  <nav class="onglets" aria-label="Aller vers une rubrique">
+    <a href="#formule-midi">Le midi</a>
+    <a href="#grillades">Au gril</a>
+    <a href="#a-partager">À partager</a>
+    <a href="#desserts">Desserts</a>
+  </nav>
+</section>
+
+<section class="comparer" aria-labelledby="titre-comparer">
+  <h2 id="titre-comparer" class="entree">Un déjeuner ou une tablée ?</h2>
+  <div class="duo">
+    <article class="choix entree">
+      <a class="choix-photo" href="images/doner-presentation.jpg" data-photo="doner" data-nom="Sandwich émincé"><img class="vignette" src="images/doner-presentation.jpg" alt="Sandwich émincé, voir la photo" width="313" height="313" loading="lazy"></a>
+      <div class="choix-texte">
+        <h3>Un déjeuner</h3>
+        <ul>
+          <li class="ligne-simple"><span class="nom">Formule midi<small>En semaine jusqu’à 14 h 30 : plat avec entrée ou dessert, thé ou café</small></span><span class="prix">16,50&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Sandwich émincé</span><span class="prix">8&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Brochettes de poulet</span><span class="prix">14&nbsp;€</span></li>
+        </ul>
+        <p class="liens"><a href="#formule-midi">La formule midi</a><a href="#sandwichs">Les sandwichs</a></p>
+      </div>
+    </article>
+    <article class="choix partage entree">
+      <a class="choix-photo" href="images/planche-deux-presentation.jpg" data-photo="planche-deux" data-nom="Planche du gril, 2 personnes"><img class="vignette" src="images/planche-deux-presentation.jpg" alt="Planche du gril pour 2 personnes, voir la photo" width="313" height="313" loading="lazy"></a>
+      <div class="choix-texte">
+        <h3>À plusieurs</h3>
+        <ul>
+          <li class="ligne-simple"><span class="nom">Planche du gril, 2&nbsp;personnes</span><span class="prix">42&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Planche du gril, 4&nbsp;personnes</span><span class="prix">79&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Assiette de mezzés</span><span class="prix">13,50&nbsp;€</span></li>
+        </ul>
+        <p class="liens"><a href="#a-partager">Toutes les planches</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="carte" id="carte" aria-labelledby="titre-carte">
+  <h2 id="titre-carte">La carte</h2>
+
+  <div class="carte-grille">
+    <div class="colonne">
+      <div class="apercu" aria-hidden="true">
+        <div class="apercu-cadre"><img class="visible" src="images/adana-presentation.jpg" alt="" width="1536" height="1024"></div>
+        <p class="apercu-nom"><span id="apercu-nom">Brochette d’agneau haché</span><span id="apercu-prix">15,50&nbsp;€</span></p>
+        <p class="apercu-note">Cliquez sur un plat pour l’ouvrir.</p>
+      </div>
+      <nav class="rubriques" aria-label="Rubriques de la carte">
+        <a href="#formule-midi">Formule midi</a>
+        <a href="#entrees">Entrées</a>
+        <a href="#four">Au four</a>
+        <a href="#grillades">Grillades</a>
+        <a href="#sandwichs">Sandwichs</a>
+        <a href="#burgers">Burgers</a>
+        <a href="#viandes">Viandes</a>
+        <a href="#a-partager">À partager</a>
+        <a href="#desserts">Desserts</a>
+        <a href="#boissons">Boissons</a>
+      </nav>
+    </div>
+    <div class="feuille">
+      <section class="bloc" id="formule-midi">
+        <h3>Formule midi</h3>
+        <p class="bloc-note">En semaine, jusqu’à 14 h 30.</p>
+        <ul class="lignes"><li class="ligne-simple"><span class="nom">Formule midi<small>Un plat avec une entrée ou un dessert, thé ou café compris</small></span><span class="prix">16,50&nbsp;€</span></li></ul>
+        <h4>Choix de plat</h4>
+        <ul class="pastilles">
+          <li><a class="pastille" href="images/tavuk-sis-presentation.jpg" data-photo="tavuk-sis" data-nom="Brochettes de poulet"><img src="images/tavuk-sis-presentation.jpg" alt="" width="44" height="44" loading="lazy">Brochettes de poulet</a></li>
+          <li><a class="pastille" href="images/adana-presentation.jpg" data-photo="adana" data-nom="Brochette d’agneau haché"><img src="images/adana-presentation.jpg" alt="" width="44" height="44" loading="lazy">Brochette d’agneau haché</a></li>
+          <li><a class="pastille" href="images/kofte-presentation.jpg" data-photo="kofte" data-nom="Boulettes grillées"><img src="images/kofte-presentation.jpg" alt="" width="44" height="44" loading="lazy">Boulettes grillées</a></li>
+        </ul>
+        <h4>Choix d’entrée</h4>
+        <ul class="pastilles">
+          <li><a class="pastille" href="images/humus-presentation.jpg" data-photo="humus" data-nom="Houmous"><img src="images/humus-presentation.jpg" alt="" width="44" height="44" loading="lazy">Houmous</a></li>
+          <li><a class="pastille" href="images/cacik-presentation.jpg" data-photo="cacik" data-nom="Yaourt au concombre"><img src="images/cacik-presentation.jpg" alt="" width="44" height="44" loading="lazy">Yaourt au concombre</a></li>
+          <li><a class="pastille" href="images/ezmesi-presentation.jpg" data-photo="ezmesi" data-nom="Tomates épicées"><img src="images/ezmesi-presentation.jpg" alt="" width="44" height="44" loading="lazy">Tomates épicées</a></li>
+        </ul>
+        <h4>Choix de dessert</h4>
+        <ul class="pastilles">
+          <li><a class="pastille" href="images/riz-au-lait-presentation.jpg" data-photo="riz-au-lait" data-nom="Riz au lait"><img src="images/riz-au-lait-presentation.jpg" alt="" width="44" height="44" loading="lazy">Riz au lait</a></li>
+          <li><a class="pastille" href="images/yaourt-miel-presentation.jpg" data-photo="yaourt-miel" data-nom="Yaourt au miel"><img src="images/yaourt-miel-presentation.jpg" alt="" width="44" height="44" loading="lazy">Yaourt au miel</a></li>
+          <li><a class="pastille" href="images/tiramisu-presentation.jpg" data-photo="tiramisu" data-nom="Tiramisu"><img src="images/tiramisu-presentation.jpg" alt="" width="44" height="44" loading="lazy">Tiramisu</a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="entrees">
+        <h3>Entrées</h3>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/humus-presentation.jpg" data-photo="humus" data-nom="Houmous"><img class="vignette" src="images/humus-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Houmous<small>Pois chiches, tahini, citron, huile d’olive</small></span><span class="prix">5&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/babaganus-presentation.jpg" data-photo="babaganus" data-nom="Caviar d’aubergine"><img class="vignette" src="images/babaganus-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Caviar d’aubergine<small>Aubergine grillée, poivron, ail, persil</small></span><span class="prix">5&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/cacik-presentation.jpg" data-photo="cacik" data-nom="Yaourt au concombre"><img class="vignette" src="images/cacik-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Yaourt au concombre<small>Yaourt, concombre, aneth, ail</small></span><span class="prix">4,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/ezmesi-presentation.jpg" data-photo="ezmesi" data-nom="Tomates épicées"><img class="vignette" src="images/ezmesi-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Tomates épicées<small>Tomate, poivron, oignon, piment doux, persil</small></span><span class="prix">4,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/salade-berger-presentation.jpg" data-photo="salade-berger" data-nom="Salade du berger"><img class="vignette" src="images/salade-berger-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Salade du berger<small>Tomate, concombre, oignon rouge, persil</small></span><span class="prix">6&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/mezze-deux-presentation.jpg" data-photo="mezze-deux" data-nom="Assiette de mezzés"><img class="vignette" src="images/mezze-deux-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Assiette de mezzés<small>Six petites entrées, à partager</small></span><span class="prix">13,50&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="four">
+        <h3>Au four</h3>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/lahmacun-presentation.jpg" data-photo="lahmacun" data-nom="Lahmacun"><img class="vignette" src="images/lahmacun-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Lahmacun<small>Pâte fine, viande hachée, tomate, herbes</small></span><span class="prix">4,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/pide-peynir-presentation.jpg" data-photo="pide-peynir" data-nom="Pide au fromage"><img class="vignette" src="images/pide-peynir-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Pide au fromage<small>Pain en barque, fromage fondu</small></span><span class="prix">9,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/pide-ispanak-presentation.jpg" data-photo="pide-ispanak" data-nom="Pide aux épinards"><img class="vignette" src="images/pide-ispanak-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Pide aux épinards<small>Épinards, fromage fondu</small></span><span class="prix">10&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="grillades">
+        <h3>Grillades</h3>
+        <p class="bloc-note">Servies avec deux accompagnements au choix : riz, boulgour, frites ou salade.</p>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/adana-presentation.jpg" data-photo="adana" data-nom="Brochette d’agneau haché"><img class="vignette" src="images/adana-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Brochette d’agneau haché<small>Viande hachée épicée, galette, oignons au sumac</small></span><span class="prix">15,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/tavuk-sis-presentation.jpg" data-photo="tavuk-sis" data-nom="Brochettes de poulet"><img class="vignette" src="images/tavuk-sis-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Brochettes de poulet<small>Poulet mariné, piment doux grillé</small></span><span class="prix">14&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/tavuk-kanadi-presentation.jpg" data-photo="tavuk-kanadi" data-nom="Ailes de poulet"><img class="vignette" src="images/tavuk-kanadi-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Ailes de poulet<small>Marinées au paprika</small></span><span class="prix">13&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/kofte-presentation.jpg" data-photo="kofte" data-nom="Boulettes grillées"><img class="vignette" src="images/kofte-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Boulettes grillées<small>Bœuf haché, oignon, persil</small></span><span class="prix">14&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/kuzu-pirzola-presentation.jpg" data-photo="kuzu-pirzola" data-nom="Côtelettes d’agneau"><img class="vignette" src="images/kuzu-pirzola-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Côtelettes d’agneau<small>Trois côtelettes</small></span><span class="prix">21&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/grillade-mixte-presentation.jpg" data-photo="grillade-mixte" data-nom="Assortiment du gril"><img class="vignette" src="images/grillade-mixte-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Assortiment du gril<small>Brochettes d’agneau et de poulet, côtelette</small></span><span class="prix">23&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="sandwichs">
+        <h3>Sandwichs</h3>
+        <p class="bloc-note">Servis avec des frites.</p>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/doner-presentation.jpg" data-photo="doner" data-nom="Sandwich émincé"><img class="vignette" src="images/doner-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Sandwich émincé<small>Viande émincée, crudités</small></span><span class="prix">8&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/sandwich-poulet-presentation.jpg" data-photo="sandwich-poulet" data-nom="Sandwich poulet grillé"><img class="vignette" src="images/sandwich-poulet-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Sandwich poulet grillé<small>Poulet mariné, tomate, oignon</small></span><span class="prix">8,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/galette-presentation.jpg" data-photo="galette" data-nom="Wrap grillé"><img class="vignette" src="images/galette-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Wrap grillé<small>Galette roulée, viande émincée, crudités</small></span><span class="prix">8,50&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="burgers">
+        <h3>Burgers</h3>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/burger-champignons-presentation.jpg" data-photo="burger-champignons" data-nom="Burger champignons"><img class="vignette" src="images/burger-champignons-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Burger champignons<small>Steak haché, champignons, oignons confits, fromage fondu</small></span><span class="prix">13,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/burger-cheddar-presentation.jpg" data-photo="burger-cheddar" data-nom="Burger cheddar"><img class="vignette" src="images/burger-cheddar-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Burger cheddar<small>Steak haché, cheddar, saucisse épicée, poivron grillé</small></span><span class="prix">14,50&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="viandes">
+        <h3>Viandes</h3>
+        <p class="bloc-note">Servies avec deux accompagnements au choix.</p>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/steak-fromage-presentation.jpg" data-photo="steak-fromage" data-nom="Steak haché au cœur fondant"><img class="vignette" src="images/steak-fromage-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Steak haché au cœur fondant<small>Fromage coulant à cœur</small></span><span class="prix">19&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/entrecote-presentation.jpg" data-photo="entrecote" data-nom="Entrecôte"><img class="vignette" src="images/entrecote-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Entrecôte<small>Environ 300 g</small></span><span class="prix">27&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/cote-de-boeuf-presentation.jpg" data-photo="cote-de-boeuf" data-nom="Côte de bœuf"><img class="vignette" src="images/cote-de-boeuf-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Côte de bœuf<small>Environ 400 g</small></span><span class="prix">36&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="a-partager">
+        <h3>À partager</h3>
+        <p class="bloc-note">Servies avec trois accompagnements au choix.</p>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/planche-deux-presentation.jpg" data-photo="planche-deux" data-nom="Planche du gril, 2 personnes"><img class="vignette" src="images/planche-deux-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Planche du gril, 2 personnes<small>Brochettes, boulettes, légumes grillés</small></span><span class="prix">42&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/planche-quatre-presentation.jpg" data-photo="planche-quatre" data-nom="Planche du gril, 4 personnes"><img class="vignette" src="images/planche-quatre-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Planche du gril, 4 personnes<small>Brochettes, côtelettes, légumes grillés</small></span><span class="prix">79&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="desserts">
+        <h3>Desserts</h3>
+        <ul class="lignes">
+          <li><a class="ligne" href="images/havuc-dilimi-presentation.jpg" data-photo="havuc-dilimi" data-nom="Baklava à la pistache"><img class="vignette" src="images/havuc-dilimi-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Baklava à la pistache</span><span class="prix">6,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/kunefe-presentation.jpg" data-photo="kunefe" data-nom="Künefe"><img class="vignette" src="images/kunefe-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Künefe<small>Cheveux d’ange, fromage, sirop, pistache</small></span><span class="prix">7,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/riz-au-lait-presentation.jpg" data-photo="riz-au-lait" data-nom="Riz au lait"><img class="vignette" src="images/riz-au-lait-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Riz au lait<small>Gratiné au four</small></span><span class="prix">4,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/yaourt-miel-presentation.jpg" data-photo="yaourt-miel" data-nom="Yaourt au miel"><img class="vignette" src="images/yaourt-miel-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Yaourt au miel</span><span class="prix">4,50&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/tiramisu-presentation.jpg" data-photo="tiramisu" data-nom="Tiramisu"><img class="vignette" src="images/tiramisu-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Tiramisu</span><span class="prix">6&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/fondant-presentation.jpg" data-photo="fondant" data-nom="Fondant au chocolat"><img class="vignette" src="images/fondant-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Fondant au chocolat<small>Boule de glace vanille</small></span><span class="prix">6,50&nbsp;€</span></a></li>
+        </ul>
+      </section>
+      <section class="bloc" id="boissons">
+        <h3>Boissons</h3>
+        <p class="bloc-note">Ouvrez une rubrique pour voir ses prix.</p>
+        <details class="repli" id="boissons-chaudes"><summary>Boissons chaudes</summary><div class="repli-corps"><ul class="lignes">
+          <li><a class="ligne" href="images/cay-presentation.jpg" data-photo="cay" data-nom="Thé noir"><img class="vignette" src="images/cay-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Thé noir<small>Servi en verre</small></span><span class="prix">1,80&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/cafe-presentation.jpg" data-photo="cafe" data-nom="Café"><img class="vignette" src="images/cafe-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Café</span><span class="prix">2,20&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/cafe-turc-presentation.jpg" data-photo="cafe-turc" data-nom="Café turc"><img class="vignette" src="images/cafe-turc-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Café turc</span><span class="prix">2,80&nbsp;€</span></a></li>
+          <li><a class="ligne" href="images/cafe-creme-presentation.jpg" data-photo="cafe-creme" data-nom="Café crème"><img class="vignette" src="images/cafe-creme-presentation.jpg" alt="" width="72" height="72" loading="lazy"><span class="nom">Café crème</span><span class="prix">3,20&nbsp;€</span></a></li>
+        </ul></div></details>
+        <details class="repli" id="boissons-fraiches"><summary>Boissons fraîches</summary><div class="repli-corps"><ul class="lignes">
+          <li class="ligne-simple"><span class="nom">Ayran<small>Yaourt battu, légèrement salé, 25 cl</small></span><span class="prix">2,50&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Citronnade à la menthe<small>33 cl</small></span><span class="prix">4,50&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Jus d’orange pressé<small>25 cl</small></span><span class="prix">4,50&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Soda<small>Canette, 33 cl</small></span><span class="prix">2,50&nbsp;€</span></li>
+          <li class="ligne-simple"><span class="nom">Eau plate ou gazeuse<small>50 cl</small></span><span class="prix">3&nbsp;€</span></li>
+        </ul></div></details>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="galerie" aria-labelledby="titre-galerie">
+  <h2 id="titre-galerie" class="entree">Les assiettes qui donnent faim</h2>
+  <ul class="tuiles">
+    <li class="entree"><a class="tuile" href="images/adana-presentation.jpg" data-photo="adana" data-nom="Brochette d’agneau haché"><img class="vignette" src="images/adana-presentation.jpg" alt="" width="1536" height="1024"><span class="etiquette"><span class="nom">Brochette d’agneau haché</span><span class="prix">15,50&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/kunefe-presentation.jpg" data-photo="kunefe" data-nom="Künefe"><img class="vignette" src="images/kunefe-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Künefe</span><span class="prix">7,50&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/pide-peynir-presentation.jpg" data-photo="pide-peynir" data-nom="Pide au fromage"><img class="vignette" src="images/pide-peynir-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Pide au fromage</span><span class="prix">9,50&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/kofte-presentation.jpg" data-photo="kofte" data-nom="Boulettes grillées"><img class="vignette" src="images/kofte-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Boulettes grillées</span><span class="prix">14&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/lahmacun-presentation.jpg" data-photo="lahmacun" data-nom="Lahmacun"><img class="vignette" src="images/lahmacun-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Lahmacun</span><span class="prix">4,50&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/planche-quatre-presentation.jpg" data-photo="planche-quatre" data-nom="Planche du gril, 4 personnes"><img class="vignette" src="images/planche-quatre-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Planche du gril, 4&nbsp;personnes</span><span class="prix">79&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/tiramisu-presentation.jpg" data-photo="tiramisu" data-nom="Tiramisu"><img class="vignette" src="images/tiramisu-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Tiramisu</span><span class="prix">6&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/burger-champignons-presentation.jpg" data-photo="burger-champignons" data-nom="Burger champignons"><img class="vignette" src="images/burger-champignons-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Burger champignons</span><span class="prix">13,50&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/entrecote-presentation.jpg" data-photo="entrecote" data-nom="Entrecôte"><img class="vignette" src="images/entrecote-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Entrecôte</span><span class="prix">27&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/mezze-deux-presentation.jpg" data-photo="mezze-deux" data-nom="Assiette de mezzés"><img class="vignette" src="images/mezze-deux-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Assiette de mezzés</span><span class="prix">13,50&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/havuc-dilimi-presentation.jpg" data-photo="havuc-dilimi" data-nom="Baklava à la pistache"><img class="vignette" src="images/havuc-dilimi-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Baklava à la pistache</span><span class="prix">6,50&nbsp;€</span></span></a></li>
+    <li class="entree"><a class="tuile" href="images/cay-presentation.jpg" data-photo="cay" data-nom="Thé noir"><img class="vignette" src="images/cay-presentation.jpg" alt="" width="313" height="313"><span class="etiquette"><span class="nom">Thé noir</span><span class="prix">1,80&nbsp;€</span></span></a></li>
+  </ul>
+</section>
+
+<section class="venir" id="venir" aria-labelledby="titre-venir">
+  <figure class="venir-figure"><div class="mur"><img src="images/kuzu-pirzola-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/pide-ispanak-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/kunefe-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/tavuk-sis-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/humus-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/doner-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/cote-de-boeuf-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/havuc-dilimi-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/salade-berger-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/grillade-mixte-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/planche-deux-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/cafe-turc-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/sandwich-poulet-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/burger-cheddar-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/steak-fromage-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/riz-au-lait-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/tavuk-kanadi-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/babaganus-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/galette-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/fondant-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/ezmesi-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/cacik-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/entrecote-presentation.jpg" alt="" width="313" height="313" loading="lazy"><img src="images/yaourt-miel-presentation.jpg" alt="" width="313" height="313" loading="lazy"></div></figure>
+  <div class="carton entree">
+    <h2 id="titre-venir">Venir chez JWeb Grill</h2>
+    <address>12 rue de l’Exemple<br>Votre Ville</address>
+    <p>Tous les jours, 12 h – 22 h.</p>
+    <div class="actions">
+      <a class="btn btn-plein" href="#demonstration">Commander en livraison <small>lien de démonstration</small></a>
+      <a class="btn btn-ligne" href="#demonstration">Réserver une table <small>au 01 99 00 00 00</small></a>
+      <a class="btn btn-ligne" href="#demonstration">Itinéraire <small>plan de démonstration</small></a>
+    </div>
+    <p class="pratique" id="demonstration"><span><b>Démonstration</b> : sur le site d’un vrai restaurant, ces boutons ouvriraient la commande en ligne, l’appel et l’itinéraire. Ici, ils mènent à cette note. Adresse et numéro sont fictifs.</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <svg class="enseigne-pied" viewBox="-6 -6 1068 222" aria-hidden="true"><use href="#lettrage"/></svg>
+  <p class="mention">Maquette de démonstration réalisée par JWeb. Restaurant fictif.</p>
+  <p><a href="#haut">Retour en haut</a> · <a href="credits.html">Crédits</a></p>
+</footer>
+
+<nav class="barre" aria-label="Actions rapides">
+  <a href="#demonstration">Commander <small>démonstration</small></a>
+  <a href="#demonstration">Réserver <small>par téléphone</small></a>
+  <a href="#demonstration">Itinéraire <small>plan</small></a>
+</nav>
+
+<dialog id="visionneuse" aria-labelledby="v-nom">
+  <div class="v-fond"></div>
+  <button class="v-fermer" type="button" aria-label="Fermer la photo et revenir au plat"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
+  <figure class="v-figure">
+    <div class="v-cadre"><img id="v-img" src="images/adana-presentation.jpg" alt=""><div class="v-loupe" aria-hidden="true"></div></div>
+    <figcaption class="v-legende">
+      <p class="v-titre"><span id="v-nom"></span><span id="v-prix"></span></p>
+      <p class="v-note"><span id="v-type"></span> <a id="v-credit" href=""></a></p>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script id="photos" type="application/json">{"adana":{"f":"images/adana-presentation.jpg","h":1024,"l":1536,"type":"Image d’illustration.","c":"","u":""},"babaganus":{"f":"images/babaganus-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"burger-champignons":{"f":"images/burger-champignons-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"burger-cheddar":{"f":"images/burger-cheddar-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"cacik":{"f":"images/cacik-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"cafe-creme":{"f":"images/cafe-creme-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"cafe":{"f":"images/cafe-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"cafe-turc":{"f":"images/cafe-turc-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"cay":{"f":"images/cay-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"cote-de-boeuf":{"f":"images/cote-de-boeuf-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"doner":{"f":"images/doner-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"entrecote":{"f":"images/entrecote-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"ezmesi":{"f":"images/ezmesi-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"fondant":{"f":"images/fondant-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"galette":{"f":"images/galette-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"grillade-mixte":{"f":"images/grillade-mixte-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"havuc-dilimi":{"f":"images/havuc-dilimi-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"humus":{"f":"images/humus-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"kofte":{"f":"images/kofte-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"kunefe":{"f":"images/kunefe-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"kuzu-pirzola":{"f":"images/kuzu-pirzola-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"lahmacun":{"f":"images/lahmacun-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"mezze-deux":{"f":"images/mezze-deux-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"pide-ispanak":{"f":"images/pide-ispanak-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"pide-peynir":{"f":"images/pide-peynir-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"planche-deux":{"f":"images/planche-deux-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"planche-quatre":{"f":"images/planche-quatre-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"riz-au-lait":{"f":"images/riz-au-lait-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"salade-berger":{"f":"images/salade-berger-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"sandwich-poulet":{"f":"images/sandwich-poulet-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"steak-fromage":{"f":"images/steak-fromage-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"tavuk-kanadi":{"f":"images/tavuk-kanadi-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"tavuk-sis":{"f":"images/tavuk-sis-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"tiramisu":{"f":"images/tiramisu-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""},"yaourt-miel":{"f":"images/yaourt-miel-presentation.jpg","h":313,"l":313,"type":"Image d’illustration.","c":"","u":""}}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vitrine.js"></script>
+</body>
+</html>

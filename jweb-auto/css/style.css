@@ -1,0 +1,684 @@
+/* JWeb Auto, v0.8-demo. Feuille unique.
+   Palette (E16, six couleurs) et arrondis (deux valeurs) : voir DESIGN/DESIGN.md, section « Couleurs ».
+   Idée : la page se lit comme la carrosserie et le tableau de bord d'une voiture à l'atelier.
+   Les champs se succèdent coupés en biais (la ligne de caisse) ; la note est un compteur, le statut un voyant. */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Michroma";
+  src: url("../fonts/michroma-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --nuit: #0B1026;    /* le bleu du panneau à la tombée du jour : champs sombres, texte sur champ clair */
+  --acier: #161D3D;   /* un pas de ton au-dessus de la nuit : instruments, pied, barre du pouce */
+  --bleu: #2B3A8A;    /* le bleu du panneau : champ des avis, texte secondaire sur champ clair */
+  --jaune: #F2CE1B;   /* le M et le A de l'enseigne : l'action, l'aiguille, le voyant allumé */
+  --craie: #F1F2EE;   /* blanc cassé : champs clairs, texte sur champ sombre */
+  --ardoise: #8C95AA; /* texte secondaire et graduations sur champ sombre */
+
+  --r-plaque: 4px;    /* boutons, instruments, questions : l'angle arrondi des lettres de l'enseigne */
+  --r-point: 50%;     /* voyant */
+
+  --marge: clamp(20px, 4vw, 64px);
+  --large: 1360px;
+  --ecart: clamp(88px, 7vw + 40px, 168px);
+  --biais: clamp(28px, 5vw, 88px); /* hauteur de la coupe en biais entre deux champs */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --t-affiche: clamp(2.75rem, 1.2rem + 4.6vw, 5.25rem);
+  --t-titre: clamp(2rem, 1.2rem + 2.9vw, 3.75rem);
+  --t-chapo: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+  --t-texte: 1.0625rem;
+  --t-petit: 0.9375rem;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; }
+body {
+  margin: 0; background: var(--nuit); color: var(--craie);
+  font: 400 var(--t-texte)/1.55 "Hanken Grotesk", system-ui, sans-serif;
+  font-kerning: normal; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+::selection { background: var(--jaune); color: var(--nuit); }
+:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+.ns { white-space: nowrap; }
+.ico { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+h1 { font-size: var(--t-affiche); line-height: 0.95; letter-spacing: -0.04em; }
+h2 { font-size: var(--t-titre); line-height: 1.02; letter-spacing: -0.03em; }
+h3 { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem); line-height: 1.08; letter-spacing: -0.02em; }
+.chapo { font-size: var(--t-chapo); line-height: 1.45; max-width: 42ch; }
+.petit { font-size: var(--t-petit); color: var(--ardoise); }
+.chiffre { font-family: "Michroma", "Hanken Grotesk", sans-serif; font-weight: 400; letter-spacing: 0; }
+
+/* Lien d'évitement et bandeau de démonstration (E20) */
+.evitement { position: absolute; left: var(--marge); top: -100px; z-index: 40; background: var(--jaune); color: var(--nuit); padding: 12px 18px; border-radius: var(--r-plaque); font-weight: 700; }
+.evitement:focus { top: 12px; }
+.evitement:active { background: var(--craie); }
+@media (hover: hover) and (pointer: fine) { .evitement:hover { background: var(--craie); } }
+.demo { background: var(--acier); color: var(--ardoise); font-size: var(--t-petit); text-align: center; padding: 6px var(--marge); }
+.demo strong { color: var(--craie); font-weight: 600; }
+
+/* Boutons : une forme (la plaque), trois encres */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 54px; padding: 0 1.35em; border-radius: var(--r-plaque);
+  font: 700 1.0625rem/1.15 "Hanken Grotesk", system-ui, sans-serif; letter-spacing: -0.005em;
+  text-decoration: none; text-align: center; border: 2px solid transparent;
+  transition: transform 140ms var(--ease), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.btn:active { transform: scale(0.94); }
+.btn-jaune { background: var(--jaune); color: var(--nuit); }
+.btn-jaune:focus-visible { outline-color: var(--craie); }
+.btn-ligne { color: var(--craie); border-color: var(--craie); }
+.btn-nuit { background: var(--nuit); color: var(--craie); }
+.btn-jaune:active { background: var(--craie); }
+.btn-ligne:active { background: var(--craie); color: var(--nuit); }
+.btn-nuit:active { background: var(--bleu); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-jaune:hover { background: var(--craie); }
+  .btn-ligne:hover { background: var(--craie); color: var(--nuit); }
+  .btn-nuit:hover { background: var(--bleu); }
+}
+.lien {
+  display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px;
+  font-weight: 700; color: inherit; text-decoration: underline; text-decoration-color: var(--jaune); text-decoration-thickness: 2px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.lien .ico { transition: transform 200ms var(--ease); }
+.lien:active { color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) {
+  .lien:hover { color: var(--jaune); }
+  .lien:hover .ico { transform: translateX(3px); }
+}
+
+/* Champs : la page alterne nuit, craie et bleu, coupés en biais comme une ligne de caisse */
+.champ { position: relative; padding: var(--ecart) var(--marge); }
+.champ > .cadre { max-width: var(--large); margin: 0 auto; }
+.champ--nuit { background: var(--nuit); color: var(--craie); }
+.champ--craie { background: var(--craie); color: var(--nuit); color-scheme: light; }
+.champ--bleu { background: var(--bleu); color: var(--craie); }
+.champ--acier { background: var(--acier); color: var(--craie); }
+.coupe { margin-top: calc(-1 * var(--biais)); padding-top: calc(var(--ecart) + var(--biais)); clip-path: polygon(0 var(--biais), 100% 0, 100% 100%, 0 100%); }
+.coupe--inverse { clip-path: polygon(0 0, 100% var(--biais), 100% 100%, 0 100%); }
+.champ--craie :focus-visible { outline-color: var(--bleu); }
+.champ--craie .btn-jaune:focus-visible { outline-color: var(--nuit); }
+.champ--craie .lien { text-decoration-color: var(--bleu); }
+.champ--craie .lien:active { color: var(--bleu); }
+@media (hover: hover) and (pointer: fine) { .champ--craie .lien:hover { color: var(--bleu); } }
+.champ--craie .petit, .champ--craie .doux { color: var(--bleu); }
+.doux { color: var(--ardoise); }
+.champ--bleu .doux, .champ--bleu .petit { color: var(--craie); }
+
+/* En-tête */
+.tete {
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+  padding: 14px var(--marge) 0; background: var(--nuit); position: relative; z-index: 30;
+  padding-inline: max(var(--marge), calc((100% - var(--large)) / 2)); /* départ du texte = bord du cadre, même à 1 920 px */
+}
+.marque { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; justify-self: start; min-height: 44px; }
+.embleme { width: 40px; height: 40px; transition: transform 140ms var(--ease); }
+.marque-nom { display: grid; font-family: "Michroma", "Hanken Grotesk", sans-serif; text-transform: uppercase; line-height: 1.05; -webkit-text-stroke: 0.035em currentColor; }
+.marque-nom .mot { font-size: 1.125rem; letter-spacing: 0.01em; }
+.marque-nom .j { color: var(--jaune); }
+.marque-nom .prem { font-size: 0.75rem; letter-spacing: 0.32em; color: var(--ardoise); -webkit-text-stroke: 0; margin-top: 3px; }
+.marque:active .embleme { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .marque:hover .prem { color: var(--jaune); } }
+
+.menu ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+.menu a {
+  display: block; height: 100%; min-height: 56px; padding: 12px 10px 10px 0;
+  font-size: var(--t-petit); font-weight: 600; line-height: 1.2; text-decoration: none; color: var(--ardoise);
+  border-top: 3px solid var(--acier);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.menu a[aria-current="page"] { color: var(--craie); border-top-color: var(--jaune); }
+.menu a:active { color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .menu a:hover { color: var(--craie); border-top-color: var(--craie); } }
+.tete-actions { display: none; }
+
+/* Barre du pouce (téléphone) : E01, E02, E15 */
+.pouce {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+  display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px;
+  padding: 10px var(--marge) calc(10px + env(safe-area-inset-bottom));
+  background: var(--acier);
+}
+.pouce .btn { padding: 0 0.8em; }
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+@media (min-width: 760px) {
+  .tete { position: sticky; top: 0; row-gap: 6px; }
+}
+/* Tablette (760-1 079 px) : comme sur téléphone, Appeler et Devis restent sous le pouce ; l'en-tête garde marque et menu */
+@media (min-width: 1080px) {
+  body { padding-bottom: 0; }
+  .pouce { display: none; }
+  .tete-actions { display: flex; gap: 10px; }
+  .tete { grid-template-columns: auto 1fr auto; gap: 32px; padding-top: 14px; padding-bottom: 14px; }
+  .menu { grid-column: auto; }
+  .menu ul { display: flex; gap: 6px; justify-content: center; }
+  .menu a { min-height: 48px; padding: 11px 14px; border-top: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .menu a[aria-current="page"] { border-bottom-color: var(--jaune); }
+  @media (hover: hover) and (pointer: fine) { .menu a:hover { border-bottom-color: var(--craie); } }
+  .tete-actions .btn { min-height: 48px; font-size: 1rem; padding: 0 1.15em; }
+}
+
+/* Premier écran : la photo d'atelier en grand, coupée par la ligne de caisse ; à côté, le titre et le tableau de bord */
+.une { position: relative; display: grid; background: var(--nuit); container-type: inline-size; }
+.une-photo {
+  --r: 0%;
+  position: relative; overflow: hidden; margin: 0; background: var(--acier);
+  aspect-ratio: 4 / 2.9;
+  clip-path: polygon(0 0, 100% 0, 100% calc(86% - var(--r)), 0 100%);
+}
+.une-photo img { width: 100%; height: 100%; object-fit: cover; }
+.une-texte { display: grid; gap: 16px; align-content: start; padding: 0 var(--marge) 56px; position: relative; z-index: 2; }
+.une-lieu { display: flex; gap: 10px; align-items: flex-start; font-size: var(--t-chapo); line-height: 1.4; max-width: 34ch; }
+@media (max-width: 759px) {
+  .une-photo { aspect-ratio: 2 / 1; }
+  .une-photo img { object-position: 50% 45%; }
+  .une-texte { gap: 12px; }
+  .une-texte .instrument { padding: 12px 16px; }
+  .compteur { grid-template-columns: 72px 1fr; gap: 14px; } .cadran { width: 72px; }
+  .instrument .compteur-chiffre { display: none; } /* doublon décoratif : la ligne « 4,8/5  » reste */
+}
+.une-lieu .ico { color: var(--jaune); margin-top: 0.15em; }
+.une-actions { display: none; gap: 12px; }
+.ligne-h1 { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ligne-h1 > span { display: block; }
+
+/* Tableau de bord : le compteur (la note) et le voyant (ouvert ou fermé) */
+.bord { display: grid; gap: 10px; margin-top: 6px; }
+.instrument { background: var(--acier); border-radius: var(--r-plaque); padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.instrument span, .instrument p { font-size: var(--t-petit); color: var(--ardoise); }
+.instrument strong { color: var(--craie); font-size: var(--t-texte); font-weight: 700; }
+.instrument a { color: var(--craie); display: inline-block; padding: 12px 0; margin: -10px 0; transition: color 160ms ease, text-decoration-color 160ms ease; }
+.instrument a:active { color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .instrument a:hover { color: var(--jaune); } }
+.compteur { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
+.cadran { width: 120px; height: auto; overflow: visible; }
+.cadran .piste { fill: none; stroke: var(--nuit); stroke-width: 10; }
+.cadran .valeur { fill: none; stroke: var(--jaune); stroke-width: 10; }
+.cadran .grad { stroke: var(--ardoise); stroke-width: 2; }
+.cadran .grad--maj { stroke: var(--craie); stroke-width: 3; }
+.cadran .aiguille { stroke: var(--craie); stroke-width: 4; stroke-linecap: round; }
+.cadran .moyeu { fill: var(--jaune); }
+.instrument .compteur-chiffre { font-family: "Michroma", sans-serif; font-size: 1.75rem; line-height: 1; color: var(--craie); margin-bottom: 6px; }
+.instrument .compteur-chiffre small { font-size: 0.45em; color: var(--jaune); }
+.etat { display: flex; align-items: baseline; column-gap: 10px; row-gap: 2px; flex-wrap: wrap; }
+.etat-point { align-self: center; width: 12px; height: 12px; border-radius: var(--r-point); background: var(--ardoise); flex: none; }
+.etat[data-ouvert="oui"] .etat-point { background: var(--jaune); }
+.etat-texte { font-weight: 700; font-size: var(--t-texte); color: var(--craie); }
+.etat-note { font-size: var(--t-petit); color: var(--ardoise); }
+.champ--craie .etat-texte { color: var(--nuit); }
+.champ--craie .etat-note { color: var(--bleu); }
+.champ--craie .etat-point { background: var(--bleu); }
+.champ--craie .etat[data-ouvert="oui"] .etat-point { background: var(--nuit); }
+
+@media (min-width: 760px) { .bord { grid-template-columns: 1.25fr 1fr; } }
+@media (min-width: 1080px) { .une-actions { display: flex; flex-wrap: wrap; } }
+@media (min-width: 1080px) {
+  .une {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+    min-height: clamp(660px, calc(100svh - 118px), 940px);
+  }
+  .une-texte { grid-column: 1; grid-row: 1; align-content: center; padding: 48px 24px 56px var(--marge); padding-left: max(var(--marge), calc((100cqw - var(--large)) / 2)); gap: 24px; }
+  .une-photo {
+    grid-column: 1 / -1; grid-row: 1; margin-left: 40%; aspect-ratio: auto;
+    clip-path: polygon(calc(14% + var(--r)) 0, 100% 0, 100% 100%, var(--r) 100%);
+  }
+  .une-photo img { position: absolute; inset: 0; }
+  .bord { grid-template-columns: 1fr; max-width: 500px; }
+}
+
+/* Têtes des pages intérieures */
+.tete-page .une-photo { aspect-ratio: 16 / 11; }
+@media (min-width: 1080px) {
+  .tete-page { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); min-height: clamp(600px, calc(100svh - 118px), 820px); }
+  .tete-page .une-photo { margin-left: 44%; aspect-ratio: auto; }
+}
+
+/* Accrochage ou panne : deux grands blocs, une plaque de texte posée sur le bas de la photo */
+.portes-tete { display: grid; gap: 14px; max-width: 760px; }
+.portes-grille { display: grid; gap: 56px; margin-top: 44px; }
+.porte { position: relative; display: grid; isolation: isolate; }
+.porte-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--nuit); }
+/* À l'arrivée, un volet biais glisse et découvre la photo ; transform seulement, le téléphone l'anime sans repeindre */
+.porte-photo::before { content: ""; position: absolute; z-index: 1; inset: 0 -60% 0 -30%; background: var(--nuit); transform: translateX(100%) skewX(-17deg); pointer-events: none; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.a-voir .porte-photo::before { transform: skewX(-17deg); transition: none; }
+.a-voir .porte-photo img { transform: scale(1.12); transition: none; }
+.vient .porte-photo img { transition-duration: 600ms; }
+.porte-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
+/* Le reflet de la rampe d'inspection : une bande claire balaie la tôle en biais (principe de « glare-hover », Magic UI) */
+.porte-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--craie); opacity: 0.2;
+  clip-path: polygon(-30% 0, -10% 0, -40% 100%, -60% 100%);
+  transition: clip-path 300ms var(--ease);
+}
+.porte-plaque {
+  z-index: 2; display: grid; /* au-dessus de la photo par la grille, sans être positionnée : le ::after du lien couvre tout l'article */ gap: 14px; align-content: start;
+  background: var(--nuit); color: var(--craie); padding: 24px 22px 26px;
+  margin: -40px 14px 0 0;
+  transition: background-color 160ms ease;
+}
+.porte-plaque p { color: var(--craie); max-width: 40ch; }
+.porte-actions .porte-lien { position: static; }
+.porte-lien::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.porte-actions { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 4px; }
+.porte-actions .lien, .champ--craie .porte-actions .lien:is(:hover, :active) { color: var(--craie); text-decoration-color: var(--jaune); }
+/* E23 : sur la plaque bleue (focus-within), l'anneau passe en craie (9:1) */
+.porte-plaque .btn:focus-visible, .porte-plaque .lien:focus-visible { outline-color: var(--craie); }
+.porte-actions .btn { position: relative; z-index: 3; white-space: nowrap; }
+.porte:active .porte-plaque { background: var(--bleu); }
+.porte:active .porte-photo img { transform: scale(1.02); }
+.porte:focus-within .porte-plaque { background: var(--bleu); }
+@media (hover: hover) and (pointer: fine) {
+  .porte:hover .porte-photo::after { clip-path: polygon(110% 0, 130% 0, 100% 100%, 80% 100%); }
+  .porte:hover .porte-photo img { transform: scale(1.03); }
+  .porte:hover .porte-plaque { background: var(--bleu); }
+}
+@media (min-width: 900px) {
+  .portes-grille { grid-template-columns: 7fr 5fr; gap: clamp(28px, 3vw, 56px); align-items: start; }
+  .porte--b { margin-top: clamp(80px, 9vw, 160px); }
+  .porte--b .porte-photo { aspect-ratio: 4 / 4.2; }
+  .porte-plaque { margin: -88px 0 0 clamp(20px, 3vw, 48px); padding: 30px 30px 32px; }
+  .porte--b .porte-plaque { margin: -88px clamp(20px, 3vw, 48px) 0 0; }
+}
+@media (min-width: 1080px) {
+  .portes-tete { grid-template-columns: 7fr 5fr; max-width: none; gap: clamp(28px, 3vw, 56px); align-items: end; }
+}
+
+/* Avis : la note en grand chiffre de compteur, puis la parole des clients (E11) */
+.avis { display: grid; gap: 48px; }
+.avis-note { display: grid; gap: 18px; align-content: start; }
+.avis-chiffre { font-family: "Michroma", sans-serif; font-size: clamp(5.5rem, 3rem + 9vw, 11rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--craie); }
+.avis-chiffre span { font-size: 0.32em; color: var(--jaune); }
+.avis-ligne { font-size: var(--t-chapo); line-height: 1.4; max-width: 30ch; }
+.repartition { display: grid; gap: 6px; max-width: 360px; font-size: var(--t-petit); }
+.repartition li { display: grid; grid-template-columns: 4.5em 1fr 2em; gap: 10px; align-items: center; }
+.barre { height: 10px; background: var(--nuit); position: relative; }
+.barre i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--jaune); }
+.barre--55 i { width: 93.2%; } .barre--2 i { width: 3.4%; } .barre--1 i { width: 1.7%; } .barre--0 i { width: 0; }
+.citations { display: grid; gap: 36px; }
+.citations li { display: grid; gap: 12px; }
+.citations blockquote p { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.citations .source { font-size: var(--t-petit); }
+.avis-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+@media (min-width: 760px) { .avis { grid-template-columns: 5fr 7fr; gap: 48px; } }
+@media (min-width: 1080px) {
+  .avis { grid-template-columns: 5fr 7fr; gap: clamp(48px, 6vw, 112px); align-items: center; }
+  .citations { gap: 56px; }
+  .citations li:nth-child(2) { margin-left: 12%; }
+  .citations li:nth-child(3) { margin-left: 4%; }
+}
+
+/* Questions fréquentes */
+.faq-bloc { display: grid; gap: 36px; }
+.faq-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 640px; }
+.faq-photo img { width: 100%; height: 100%; object-fit: cover; }
+.faq-cote { display: grid; gap: 24px; align-content: start; }
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--acier); border-radius: var(--r-plaque); }
+.champ--craie .faq details { background: var(--nuit); color: var(--craie); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 14px 20px;
+  font-size: var(--t-texte); font-weight: 700; cursor: pointer; list-style: none; border-radius: var(--r-plaque);
+  transition: color 160ms ease;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ico { transition: transform 200ms var(--ease); color: var(--jaune); }
+.faq details[open] summary .ico { transform: rotate(45deg); }
+.faq summary:active { color: var(--jaune); }
+.champ--craie .faq :focus-visible { outline-color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .faq summary:hover { color: var(--jaune); } }
+.reponse { padding: 0 20px 20px; display: grid; gap: 10px; color: var(--craie); }
+.reponse a { color: var(--craie); transition: color 160ms ease, text-decoration-color 160ms ease; }
+.reponse a:active { color: var(--jaune); text-decoration-color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .reponse a:hover { color: var(--jaune); text-decoration-color: var(--jaune); } }
+.reponse ul { display: grid; gap: 4px; }
+.reponse li::before { content: "— "; color: var(--jaune); }
+.reponse p a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+@media (min-width: 1080px) {
+  .faq-bloc { grid-template-columns: 5fr 7fr; gap: clamp(48px, 6vw, 112px); align-items: stretch; }
+  .faq-photo { aspect-ratio: auto; max-height: none; min-height: 360px; } /* même hauteur que les questions, pas de vide dessous */
+  .faq-photo img { position: absolute; inset: 0; }
+}
+
+/* Le lieu : l'enseigne à repérer */
+.lieu { display: grid; gap: 40px; }
+.lieu-enseigne { margin: 0; }
+.lieu-enseigne img { width: 100%; border-radius: var(--r-plaque); }
+.lieu-enseigne figcaption { margin-top: 12px; }
+.lieu-infos { display: grid; gap: 22px; align-content: start; }
+.horaires { display: grid; gap: 4px; }
+.horaires li { font-weight: 500; }
+.lieu--semaine .horaires li { font-size: var(--t-chapo); line-height: 1.4; }
+.adresse { font-size: var(--t-chapo); line-height: 1.35; }
+.adresse a { display: inline-block; padding: 10px 0; transition: color 160ms ease, text-decoration-color 160ms ease; }
+.adresse a:active { color: var(--jaune); }
+.champ--craie .adresse a:active { color: var(--bleu); }
+@media (hover: hover) and (pointer: fine) { .adresse a:hover { color: var(--jaune); } .champ--craie .adresse a:hover { color: var(--bleu); } }
+.lieu-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.champ--craie .btn-ligne { color: var(--nuit); border-color: var(--nuit); }
+.champ--craie .btn-ligne:active { background: var(--nuit); color: var(--craie); }
+@media (hover: hover) and (pointer: fine) { .champ--craie .btn-ligne:hover { background: var(--nuit); color: var(--craie); } }
+@media (min-width: 1080px) {
+  .lieu { grid-template-columns: 7fr 5fr; gap: 40px clamp(48px, 5vw, 96px); align-items: start; }
+  /* accueil : le panneau en largeur comme au-dessus de la vitrine, puis l'adresse à gauche, les horaires et l'itinéraire à droite */
+  .lieu--vitrine .lieu-enseigne { grid-column: 1 / -1; }
+  /* venir : le panneau puis les horaires à gauche, la semaine dessinée en face */
+  .lieu--semaine .lieu-enseigne { grid-column: 1; grid-row: 1; }
+  .lieu--semaine .lieu-infos { grid-column: 1; grid-row: 2; }
+  .lieu--semaine .semaine { grid-column: 2; grid-row: 1 / span 2; }
+  .lieu--semaine { grid-template-rows: auto 1fr; }
+}
+
+/* Services : les mêmes cartes que l'accueil ; seul le bouton est cliquable */
+.services-tete { display: grid; gap: 14px; max-width: 760px; }
+.services .portes-grille { margin-top: 44px; }
+.porte-icone { display: grid; place-items: center; width: 52px; height: 52px; background: var(--jaune); color: var(--nuit); border-radius: var(--r-plaque); }
+.porte-icone .ico { width: 28px; height: 28px; }
+.services .porte-plaque h3 { padding-bottom: 12px; border-bottom: 4px solid var(--jaune); justify-self: start; }
+@media (min-width: 900px) {
+  .porte--large { grid-column: 1 / -1; }
+  .porte--large .porte-photo { aspect-ratio: 5 / 2; }
+  .porte--large .porte-plaque { margin-right: 42%; }
+  .portes-grille--trois .porte--b { margin-top: clamp(40px, 5vw, 88px); }
+}
+.service-rang { display: grid; gap: 24px; margin-top: 56px; align-items: center; }
+.service-rang + .service-rang { margin-top: clamp(56px, 6vw, 104px); }
+.service-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3; margin: 0; }
+.service-photo img { width: 100%; height: 100%; object-fit: cover; }
+.service-texte { display: grid; gap: 12px; align-content: center; }
+.service-texte p { max-width: 36ch; font-size: var(--t-chapo); line-height: 1.45; }
+@media (min-width: 900px) {
+  .service-rang { grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 88px); }
+}
+
+/* Bande d'appel (mécanique) */
+.appel { display: grid; gap: 28px; align-items: center; }
+.appel .bord { margin: 0; }
+.appel h2 + .chapo { margin-top: 16px; }
+@media (min-width: 1080px) { .appel { grid-template-columns: 6fr 6fr; gap: 64px; } }
+
+/* Devis par photos : le viseur */
+.devis { display: grid; gap: 40px; }
+.devis-tete { display: grid; gap: 16px; }
+.devis-tete p { max-width: 48ch; }
+/* Trois photos nettes superposées ; entre deux, le trajet de la caméra (images Blender) se joue dans le canvas */
+.viseur { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--acier); }
+.viseur-trajet, .viseur-vue { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.viseur-vue { opacity: 0; visibility: hidden; filter: blur(8px); transition: opacity 180ms ease, filter 180ms ease, visibility 0s 180ms; }
+.viseur-vue.is-active { opacity: 1; visibility: visible; filter: none; transition: opacity 180ms ease, filter 240ms ease; }
+.viseur.is-trajet .viseur-vue { opacity: 0; transition: none; }
+.cible { position: absolute; inset: 5%; pointer-events: none; }
+.cible i { position: absolute; width: clamp(22px, 3vw, 36px); aspect-ratio: 1; border: 0 solid var(--jaune); }
+.cible i:nth-child(1) { left: 0; top: 0; border-width: 4px 0 0 4px; }
+.cible i:nth-child(2) { right: 0; top: 0; border-width: 4px 4px 0 0; }
+.cible i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 4px 4px; }
+.cible i:nth-child(4) { right: 0; bottom: 0; border-width: 0 4px 4px 0; }
+.obturateur { position: absolute; inset: 0; background: var(--nuit); opacity: 0; pointer-events: none; }
+.viseur-legende { margin-top: 10px; }
+.consignes { display: grid; gap: 10px; }
+.consigne {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 18px 8px 8px;
+  background: var(--acier); color: var(--craie); border: 0; border-radius: var(--r-plaque);
+  font: 600 1.0625rem/1.3 "Hanken Grotesk", system-ui, sans-serif; text-align: left;
+}
+button.consigne { cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease); }
+button.consigne:active { transform: scale(0.98); }
+button.consigne[aria-pressed="true"] { background: var(--jaune); color: var(--nuit); }
+@media (hover: hover) and (pointer: fine) { button.consigne[aria-pressed="false"]:hover { background: var(--bleu); } }
+.vignette { width: 96px; height: 72px; object-fit: cover; flex: none; }
+.envoi { display: grid; gap: 18px; background: var(--acier); border-radius: var(--r-plaque); padding: clamp(22px, 3vw, 36px); }
+.envoi .adresse-mail { font-size: var(--t-chapo); font-weight: 700; overflow-wrap: anywhere; }
+.envoi-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.devis-droite { display: grid; gap: 24px; }
+@media (min-width: 1080px) {
+  .devis { grid-template-columns: 7fr 5fr; gap: 56px; align-items: start; }
+  .devis-tete { grid-column: 1 / -1; }
+}
+
+/* Avant, après : deux images côte à côte ; avec script, une seule scène commandée par un engrenage qui roule sur sa crémaillère.
+   --p va de 0 (avant) à 1 (après) : il place la roue, remplit la crémaillère et allume les deux mots ; --tour est l'angle de la roue. */
+/* tôle larmée, sur sa propre couche : peinte une fois, pas à chaque image de l'animation */
+.champ--tole { position: relative; background: var(--nuit); }
+.champ--tole::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23161D3D'%3E%3Cellipse cx='14' cy='14' rx='13' ry='3' transform='rotate(45 14 14)'/%3E%3Cellipse cx='42' cy='42' rx='13' ry='3' transform='rotate(45 42 42)'/%3E%3Cellipse cx='42' cy='14' rx='13' ry='3' transform='rotate(-45 42 14)'/%3E%3Cellipse cx='14' cy='42' rx='13' ry='3' transform='rotate(-45 14 42)'/%3E%3C/g%3E%3C/svg%3E"); will-change: transform; pointer-events: none; }
+.champ--tole > * { position: relative; z-index: 1; }
+.champ--tole::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(var(--biais) + 12px); background: var(--jaune); clip-path: polygon(0 0, 100% var(--biais), 100% 100%, 0 12px); }
+.avap { --p: 0; display: grid; gap: 32px; }
+.avap-texte { display: grid; gap: 20px; justify-items: start; }
+.avap-mots { font-family: "Michroma", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 6.6vw, 4.75rem); line-height: 1.15; letter-spacing: -0.02em; display: flex; gap: 0.35em; }
+.mot { position: relative; color: var(--acier); -webkit-text-stroke: 1px var(--ardoise); }
+.mot::after { content: attr(data-mot) / ""; position: absolute; inset: 0; color: var(--jaune); -webkit-text-stroke: 0.045em var(--jaune); }
+.is-anime .mot--avant::after { clip-path: inset(-4px 0 -4px calc(var(--p) * 100%)); }
+.is-anime .mot--apres::after { clip-path: inset(-4px calc(100% - var(--p) * 100%) -4px 0); }
+.souligne { text-decoration: underline; text-decoration-color: var(--jaune); text-decoration-thickness: 4px; text-underline-offset: 0.22em; }
+.avap-actions { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: center; }
+.rejouer { position: relative; display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 0; border: 0; background: none; color: var(--craie); font: 700 1.0625rem/1.15 "Hanken Grotesk", system-ui, sans-serif; text-align: left; cursor: pointer; transition: color 160ms ease, scale 180ms var(--ease); }
+.rejouer-roue { position: relative; display: grid; place-items: center; width: 64px; height: 64px; flex: none; }
+.roue { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--jaune); transition: rotate 300ms var(--ease), fill 160ms ease; }
+.rejouer .ico { position: relative; color: var(--nuit); stroke-width: 2.4; width: 26px; height: 26px; }
+.rejouer:active { scale: 0.94; color: var(--jaune); }
+.rejouer:active .roue { fill: var(--craie); }
+@media (hover: hover) and (pointer: fine) { .rejouer:hover { color: var(--jaune); } .rejouer:hover .roue { rotate: 60deg; } }
+.avap-image { display: grid; gap: 14px; min-width: 0; }
+.avap-scene { display: grid; gap: 16px; }
+.avap-vue { margin: 0; }
+.avap-vue img, .avap-toile { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.avap-vue figcaption { margin-top: 8px; font-weight: 600; }
+.is-anime .avap-scene { position: relative; aspect-ratio: 4 / 3; background: var(--acier); overflow: hidden; }
+.is-anime .avap-toile, .is-anime .avap-vue { position: absolute; inset: 0; }
+.is-anime .avap-vue { opacity: 0; visibility: hidden; }
+.is-anime .avap-vue.is-active { opacity: 1; visibility: visible; }
+.is-anime .avap-vue figcaption { display: none; }
+/* Réparation terminée : un reflet de néon passe sur la carrosserie */
+.is-anime .avap-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--craie); opacity: 0.3; clip-path: polygon(-40% 0, -22% 0, -52% 100%, -70% 100%); }
+.is-fini .avap-scene::after { clip-path: polygon(150% 0, 168% 0, 138% 100%, 120% 100%); transition: clip-path 600ms ease-out; }
+.avap-curseur { position: relative; height: 67px; container-type: inline-size; }
+.cremaillere { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--ardoise); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12.566 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V8H1.01L3.52 0H9.05L11.56 8H12.566V16Z'/%3E%3C/svg%3E") 34.283px 0 / 12.566px 16px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12.566 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V8H1.01L3.52 0H9.05L11.56 8H12.566V16Z'/%3E%3C/svg%3E") 34.283px 0 / 12.566px 16px repeat-x; }
+.cremaillere--faite { background: var(--jaune); clip-path: inset(0 calc(100% - 28px) 0 0); } /* le script pose la découpe */
+.pignon { position: absolute; left: 0; top: 0; width: 56px; height: 56px; fill: var(--jaune); pointer-events: none; } /* le script pose transform */
+.avap-curseur input { position: absolute; inset: 0; appearance: none; width: 100%; height: 100%; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.avap-curseur input:active { cursor: grabbing; }
+.avap-curseur:has(input:active) .pignon { fill: var(--craie); }
+@media (hover: hover) and (pointer: fine) { .avap-curseur:hover .pignon { fill: var(--craie); } }
+.avap-curseur input::-webkit-slider-runnable-track { height: 67px; background: none; }
+.avap-curseur input::-moz-range-track { height: 67px; background: none; }
+.avap-curseur input::-webkit-slider-thumb { appearance: none; width: 56px; height: 67px; border: 0; background: none; }
+.avap-curseur input::-moz-range-thumb { width: 56px; height: 67px; border: 0; border-radius: 0; background: none; }
+@media (min-width: 760px) { .avap:not(.is-anime) .avap-scene { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1079px) { /* les mots et la relance sur une ligne ; « Devis » est déjà dans la barre du pouce */
+  .avap { gap: 16px; }
+  .avap-image { gap: 8px; }
+  .avap-texte { grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; justify-items: stretch; }
+  .avap-texte .chapo { grid-column: 1 / -1; grid-row: 2; }
+  .avap-texte .btn { display: none; }
+  .rejouer-roue { width: 52px; height: 52px; }
+  .rejouer { min-height: 52px; }
+  .rejouer-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 1080px) {
+  .avap { grid-template-columns: 4fr 8fr; gap: 56px; align-items: center; }
+  .avap-mots { display: grid; gap: 0; font-size: clamp(3.5rem, 5.4vw, 5rem); }
+  .avap-actions { display: grid; justify-items: start; margin-top: 12px; }
+}
+
+/* Accueil, le lieu : l'enseigne au-dessus de la baie, un rideau métallique qui se lève sur les informations */
+.vitrine-enseigne { width: 100%; aspect-ratio: 1200 / 258; object-fit: cover; object-position: 50% 40%; border-radius: var(--r-plaque) var(--r-plaque) 0 0; }
+.vitrine-baie { position: relative; overflow: hidden; background: var(--nuit); color: var(--craie); color-scheme: dark; border: solid var(--acier); border-width: 0 clamp(8px, 1.4vw, 20px); padding: clamp(44px, 5vw, 76px) clamp(14px, 4vw, 56px) clamp(24px, 4vw, 56px); display: grid; gap: 24px; }
+.vitrine > .petit { margin-top: 12px; }
+.champ--craie .vitrine-baie .petit, .champ--craie .vitrine-baie .etat-note { color: var(--ardoise); }
+.champ--craie .vitrine-baie .etat-texte { color: var(--craie); }
+.champ--craie .vitrine-baie .etat-point { background: var(--ardoise); }
+.champ--craie .vitrine-baie .etat[data-ouvert="oui"] .etat-point { background: var(--jaune); }
+.champ--craie .vitrine-baie :focus-visible { outline-color: var(--jaune); }
+.champ--craie .vitrine-baie .btn-jaune:focus-visible { outline-color: var(--craie); }
+.champ--craie .vitrine-baie .lien { color: var(--craie); text-decoration-color: var(--jaune); }
+.champ--craie .vitrine-baie .lien:active { color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .champ--craie .vitrine-baie .lien:hover { color: var(--jaune); } }
+.baie-lieu .btn { padding: 0 1em; }
+.baie-lieu, .baie-tel, .baie-heures { display: grid; gap: 12px; align-content: start; justify-items: start; min-width: 0; }
+/* Le rideau : lames horizontales, barre jaune en bas ; levé par défaut, il ne reste que le rouleau */
+.rideau { position: absolute; left: 0; right: 0; top: 0; height: 100%; transform: translateY(calc(-100% + 22px)); z-index: 3; pointer-events: none; transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1); border-bottom: 8px solid var(--jaune); background: repeating-linear-gradient(to top, var(--nuit) 0 2px, var(--ardoise) 2px 4px, var(--bleu) 4px 22px); }
+.rideau.is-baisse { transform: none; transition: none; }
+/* Le numéro sur une plaque d'immatriculation, 78 compris */
+.immat { display: inline-grid; grid-template-columns: auto 1fr auto; align-items: stretch; min-height: 64px; max-width: 100%; background: var(--craie); color: var(--nuit); border: 2px solid var(--craie); border-radius: var(--r-plaque); overflow: hidden; text-decoration: none; transition: scale 180ms var(--ease), background-color 160ms ease, border-color 160ms ease; }
+.immat-bande { display: grid; place-items: center; width: clamp(30px, 3vw, 42px); background: var(--bleu); color: var(--craie); font-weight: 700; font-size: 1.0625rem; }
+.immat-numero { align-self: center; padding: 0 clamp(8px, 1.2vw, 18px); font-weight: 700; font-size: clamp(1.4rem, 1.05rem + 1.35vw, 2.1rem); letter-spacing: 0.03em; white-space: nowrap; }
+.immat:active { scale: 0.95; background: var(--jaune); border-color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .immat:hover { scale: 1.03; background: var(--jaune); border-color: var(--jaune); } }
+/* Compte-tours de la journée : de 8 h à 19 h, les heures d'ouverture en zone allumée, l'aiguille sur l'heure qu'il est */
+.cadran--jour { width: 100%; max-width: 460px; }
+.cadran--jour .piste, .cadran--jour .valeur { stroke-width: 14; }
+.cadran--jour .piste { stroke: var(--acier); }
+.cadran--jour .valeur { stroke: var(--ardoise); transition: stroke 200ms ease; }
+.cadran--jour.is-allume .valeur { stroke: var(--jaune); }
+.cadran--jour text { font: 400 12px "Michroma", sans-serif; fill: var(--craie); }
+.cadran--jour .aiguille { transform-origin: 130px 130px; transition: transform 600ms var(--ease); }
+.cadran--jour.is-vu .aiguille { transform: rotate(var(--a, 0deg)); }
+@media (max-width: 759px) { .vitrine .cadran--jour { display: none; } } /* accueil court sur téléphone : le cadran est sur « Venir au garage » */
+@media (min-width: 760px) { .vitrine-baie { grid-template-columns: 1fr 1fr; gap: 40px; } .baie-heures { grid-column: 2; grid-row: 1 / span 2; } }
+@media (min-width: 1080px) { .vitrine-baie { grid-template-columns: 7fr 5fr; gap: 44px 72px; } .baie-lieu, .baie-tel { gap: 18px; } }
+
+/* Venir : la semaine dessinée comme un horaire (le texte des horaires reste la source, E04) */
+.semaine-bloc { display: grid; gap: 40px; }
+.semaine { background: var(--nuit); color: var(--ardoise); border-radius: var(--r-plaque); padding: clamp(18px, 3vw, 32px); display: grid; gap: 10px; align-content: start; }
+.jour { display: grid; grid-template-columns: 6.2em 1fr; align-items: center; gap: 12px; font-weight: 600; }
+.jour-piste { position: relative; height: 30px; background: var(--acier); }
+.plage { position: absolute; top: 0; bottom: 0; background: var(--ardoise); }
+.plage--matin { left: 9.09%; width: 31.82%; }
+.plage--aprem { left: 54.55%; width: 36.36%; }
+.jour-ferme { display: block; padding-left: 12px; line-height: 30px; font-size: var(--t-petit); font-weight: 500; }
+.jour.is-aujourdhui .jour-nom { color: var(--craie); }
+.jour.is-aujourdhui .plage { background: var(--jaune); }
+.maintenant { position: absolute; top: 0; bottom: 0; width: calc(100% / 22); background: var(--craie); }
+/* Chaque demi-heure est un témoin lumineux, comme les diodes d'un compte-tours */
+.jour-piste:has(.plage) { -webkit-mask: linear-gradient(90deg, var(--nuit) calc(100% - 3px), transparent 0) 0 0 / calc(100% / 22) 100%; mask: linear-gradient(90deg, var(--nuit) calc(100% - 3px), transparent 0) 0 0 / calc(100% / 22) 100%; }
+.semaine .cadran--jour { justify-self: center; margin: 4px 0 18px; }
+.jour--echelle .jour-piste { background: none; height: 24px; }
+.repere { position: absolute; top: 2px; font-size: var(--t-petit); font-weight: 500; white-space: nowrap; }
+.repere--9 { left: 9.09%; }
+.repere--12 { left: 40.91%; transform: translateX(-100%); }
+.repere--14 { left: 54.55%; }
+.repere--18 { left: 90.91%; transform: translateX(-50%); }
+@media (max-width: 559px) { .repere--12, .repere--14 { display: none; } }
+@media (min-width: 1080px) { .semaine-bloc { grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; } }
+
+/* Texte long : mentions, 404 */
+.prose, .champ > .cadre.prose { max-width: 760px; display: grid; gap: 16px; }
+.prose h1 { font-size: var(--t-titre); }
+.prose h2 { font-size: 1.5rem; margin-top: 20px; }
+.prose p, .prose li { color: var(--nuit); }
+.prose ul { display: grid; gap: 10px; }
+.prose a { text-decoration-color: var(--bleu); transition: color 160ms ease, text-decoration-thickness 160ms ease; }
+.prose a:active { color: var(--bleu); text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) { .prose a:hover { color: var(--bleu); text-decoration-thickness: 2px; } }
+.url { overflow-wrap: anywhere; }
+
+/* Pied : trois colonnes, le logo à sa juste taille */
+.pied { background: var(--acier); color: var(--craie); padding: clamp(56px, 6vw, 88px) var(--marge) 40px; }
+.pied-grille { display: grid; gap: 36px; max-width: var(--large); margin: 0 auto; }
+.pied-logo { width: 100%; max-width: 240px; margin-bottom: 18px; }
+.pied h2 { font-size: var(--t-texte); letter-spacing: 0; font-weight: 700; margin-bottom: 10px; }
+.pied p, .pied li { color: var(--craie); }
+.pied .pied-fort { color: var(--craie); }
+.pied ul { display: grid; gap: 2px; }
+.pied a { color: var(--craie); display: inline-block; padding: 11px 0; transition: color 160ms ease; }
+.pied a:active { color: var(--jaune); }
+@media (hover: hover) and (pointer: fine) { .pied a:hover { color: var(--jaune); } }
+.pied-bas { max-width: var(--large); margin: 40px auto 0; padding-top: 20px; display: grid; gap: 6px; font-size: var(--t-petit); color: var(--ardoise); }
+.pied-bas a { padding: 11px 0; margin: -11px 0; }
+@media (min-width: 760px) { .pied-grille { grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; } }
+
+/* Petits gestes : ce qu'on survole grandit un peu, ce qu'on presse s'enfonce, ce qui change grandit ou passe par un flou.
+   « scale » et non « transform » : GSAP garde transform pour les entrées, les deux ne se gênent pas. */
+.btn, .lien, .porte, .menu a, .faq summary, .consigne .vignette { transition-property: scale, transform, color, background-color, border-color, text-decoration-color, filter; transition-duration: 180ms; transition-timing-function: var(--ease); }
+.porte { transition-duration: 300ms; }
+.lien:not(.porte-lien):active, .menu a:active { scale: 0.96; } /* pas .porte-lien : son ::after couvre toute la carte */
+.faq summary:active { scale: 0.98; }
+button.consigne[aria-pressed="true"] .vignette { scale: 1.07; }
+[data-note] { display: inline-block; font-weight: inherit; transform-origin: 0 80%; }
+.barre i { transform-origin: 0 50%; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { scale: 1.04; }
+  button.consigne:hover .vignette { scale: 1.04; }
+  button.consigne[aria-pressed="true"]:hover .vignette { scale: 1.07; }
+  .porte:hover { scale: 1.02; z-index: 1; }
+}
+/* La carte voisine s'efface pendant que l'autre avance */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) { .portes-grille:has(.porte:hover) .porte:not(:hover) { filter: grayscale(0.7) brightness(0.72); scale: 0.99; } }
+/* La réponse se déplie au lieu d'apparaître d'un coup (navigateurs récents ; ailleurs elle s'ouvre normalement) */
+@supports (interpolate-size: allow-keywords) {
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; opacity: 0; overflow: clip; transition: height 280ms var(--ease), opacity 200ms ease, content-visibility 280ms allow-discrete; }
+  .faq details[open]::details-content { height: auto; opacity: 1; }
+}
+/* Sous le pied, la même couleur : c'est elle qu'on voit quand le bas de page résiste */
+.pied { box-shadow: 0 100px 0 var(--acier); }
+.demo { box-shadow: 0 -100px 0 var(--acier); }
+/* À la souris et au pavé tactile, notre résistance remplace celle du navigateur ; au doigt, celle du téléphone reste */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { html { overscroll-behavior-y: none; } }
+
+/* Mouvement réduit (E25) : seules restent les couleurs et les opacités, en 150 ms */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 150ms !important; transition-property: color, background-color, opacity !important; animation: none !important; }
+  .btn:active, button.consigne:active { transform: none; }
+  .btn, .lien, .porte, .menu a, .faq summary, .vignette, .immat, .rejouer { scale: none !important; }
+  .faq details::details-content { transition: none; }
+  .porte-photo::after { display: none; }
+  .porte:active .porte-photo img, .porte:hover .porte-photo img { transform: none; }
+}
+.prose--nuit p, .prose--nuit li { color: var(--craie); }
+.champ > .cadre.service-rang { margin-top: 0; }
+/* Petit téléphone (360 × 640) : lieu et note entiers au-dessus de la barre du pouce (bas à 566 px) ;
+   photo en bandeau, compteur compact (le grand chiffre est un doublon décoratif, la ligne en texte reste) */
+@media (max-width: 759px) and (max-height: 720px) {
+  .menu a { min-height: 48px; padding-top: 10px; padding-bottom: 8px; }
+  .une-photo { aspect-ratio: 13 / 5; }
+  .une-photo img { object-position: 50% 52%; } /* la caisse et les roues dans le bandeau */
+  .une-texte { gap: 10px; }
+  .une h1 { font-size: 2.25rem; }
+  .une-lieu { font-size: 1rem; line-height: 1.35; }
+  .une-texte .bord { margin-top: 0; }
+  .une-texte .instrument { padding: 10px 14px; }
+  .compteur { grid-template-columns: 52px 1fr; gap: 12px; }
+  .cadran { width: 52px; }
+  .instrument .compteur-chiffre { display: none; }
+}
+/* Très petit téléphone (320 × 568) : la note datée et la Fiche Google restent au-dessus de la barre du pouce */
+@media (max-width: 759px) and (max-height: 600px) {
+  .tete { padding-top: 8px; gap: 6px; }
+  .une-photo { aspect-ratio: 10 / 3; }
+  .une h1 { font-size: 2rem; }
+  .une-texte { gap: 8px; }
+  .une-texte .instrument { padding: 8px 14px; }
+}
+/* Tablette : photo d'accueil en 16/9 pour que la note remonte vers le premier écran */
+@media (min-width: 760px) and (max-width: 1079px) { .une:not(.tete-page) .une-photo { aspect-ratio: 16 / 9; } }
+.une-photo--bas img { object-position: 50% 78%; } /* mécanique : la voiture plutôt que le plafond */
+
+/* Garage fictif : enseigne écrite en texte */
+.enseigne-ecrite { background: #2B3A8A; color: #fff; font: 400 clamp(1.6rem, 5.5vw, 4.6rem)/1.1 "Michroma", sans-serif; text-transform: uppercase; text-align: center; padding: .55em .4em; }
+.enseigne-ecrite small { display: block; margin-top: .7em; font-size: .3em; }
+.pied-ecrit { margin-bottom: 18px; font: 400 1.5rem/1.1 "Michroma", sans-serif; text-transform: uppercase; color: #fff; }
+.enseigne-ecrite span, .pied-ecrit span { color: #F2CE1B; }

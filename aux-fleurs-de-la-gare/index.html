@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- noindex : à retirer uniquement lors de la publication autorisée -->
+  <meta name="robots" content="noindex">
+  <title>Aux Fleurs de la Gare, fleuriste à Houilles (démonstration)</title>
+  <meta name="description" content="Fleuriste face à la gare de Houilles, ouvert 7 jours sur 7. Plantez votre jardin de dates : on vous écrit une semaine avant chaque anniversaire.">
+  <meta name="theme-color" content="#f7bccb">
+  <link rel="preload" href="fonts/pinyon.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="saut" href="#jardin">Aller au questionnaire</a>
+
+  <header class="tete">
+    <nav aria-label="Navigation principale">
+      <a href="#langage">Le langage des fleurs</a>
+      <a href="#jardin">Mon jardin</a>
+      <a href="#venir">Venir</a>
+    </nav>
+    <a class="tel" href="tel:+33139154707">01 39 15 47 07</a>
+  </header>
+
+  <main>
+    <section class="entree" aria-label="Entrée">
+      <div class="scene">
+        <div class="souffle" aria-hidden="true">
+          <p class="inspirez">Inspirez</p>
+          <img src="fleurs/pivoine.webp" alt="">
+          <p class="soufflez">Soufflez</p>
+        </div>
+        <div class="couronne" aria-hidden="true"><!--COURONNE-->
+          <div data-z="0" style="--x:9;--y:80;--h:58;--r:-6;--i:0;--mx:-6;--my:74"><b><img src="fleurs/iris-bleu.webp" alt=""></b></div>
+          <div data-z="0" style="--x:25;--y:96;--h:50;--r:5;--i:1"><b><img src="fleurs/jacinthe.webp" alt=""></b></div>
+          <div data-z="0" style="--x:58;--y:101;--h:46;--r:4;--i:2;--mx:56;--my:100"><b><img src="fleurs/campanule.webp" alt=""></b></div>
+          <div data-z="0" style="--x:74;--y:95;--h:54;--r:-4;--i:3;--mx:70;--my:92"><b><img src="fleurs/laurier-rose.webp" alt=""></b></div>
+          <div data-z="0" style="--x:92;--y:74;--h:60;--r:10;--i:4;--mx:112;--my:74"><b><img src="fleurs/iris.webp" alt=""></b></div>
+          <div data-z="0" style="--x:45;--y:-6;--h:48;--r:184;--i:5;--mx:48;--my:-2"><b><img src="fleurs/rosier.webp" alt=""></b></div>
+          <div data-z="0" style="--x:80;--y:1;--h:54;--r:206;--i:6;--mx:86;--my:6"><b><img src="fleurs/rose-jaune.webp" alt=""></b></div>
+          <div data-z="1" style="--x:62;--y:-4;--h:50;--r:168;--i:0;--mx:70;--my:-2"><b><img src="fleurs/oeillets.webp" alt=""></b></div>
+          <div data-z="1" style="--x:26;--y:-1;--h:54;--r:158;--i:1;--mx:24;--my:1"><b><img src="fleurs/camelia.webp" alt=""></b></div>
+          <div data-z="1" style="--x:0;--y:46;--h:60;--r:66;--i:2;--mx:-15;--my:33"><b><img src="fleurs/rose-pale.webp" alt=""></b></div>
+          <div data-z="1" style="--x:41;--y:103;--h:46;--r:-6;--i:3;--mx:36;--my:101"><b><img src="fleurs/narcisses.webp" alt=""></b></div>
+          <div data-z="1" style="--x:98;--y:20;--h:54;--r:-118;--i:4;--mx:106;--my:25"><b><img src="fleurs/dahlia.webp" alt=""></b></div>
+          <div data-z="1" style="--x:3;--y:12;--h:58;--r:122;--i:5;--mx:-2;--my:17"><b><img src="fleurs/pavot.webp" alt=""></b></div>
+          <div data-z="2" style="--x:100;--y:50;--h:64;--r:-68;--i:6;--mx:126;--my:58"><b><img src="fleurs/pivoine.webp" alt=""></b></div>
+          <div data-z="1" style="--x:84;--y:102;--h:50;--r:-14;--i:0;--mx:88;--my:101"><b><img src="fleurs/lychnis.webp" alt=""></b></div>
+          <div data-z="2" style="--x:10;--y:103;--h:66;--r:18;--i:1;--mx:6;--my:96"><b><img src="fleurs/pivoine-blanche.webp" alt=""></b></div>
+          <div data-z="2" style="--x:95;--y:102;--h:76;--r:-26;--i:2;--mx:98;--my:96"><b><img src="fleurs/rose.webp" alt=""></b></div>
+          <div data-z="2" style="--x:68;--y:108;--h:44;--r:8;--i:3;--mx:52;--my:107"><b><img src="fleurs/gentiane.webp" alt=""></b></div>
+        <!--/COURONNE--></div>
+        <canvas id="petales" aria-hidden="true"></canvas>
+        <span class="papillon bleu" aria-hidden="true"><img src="fleurs/papillon-bleu.webp" alt=""></span>
+        <div class="titre">
+          <h1>Aux Fleurs <span>de la Gare</span></h1>
+          <p class="accroche" data-bonjour>Votre fleuriste face à la gare de Houilles</p>
+          <p><a class="bouton" href="#jardin">Planter mon jardin</a></p>
+          <p class="etat" data-etat>Ouvert 7 jours sur 7</p>
+          <p class="etat demo">Démonstration, site non officiel</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="langage" id="langage" aria-labelledby="t-langage" data-ton="rose">
+      <div class="langage-texte">
+        <h2 id="t-langage">Que <span class="uni">voulez-vous</span> dire&nbsp;?</h2>
+        <div class="phrases" role="group" aria-label="Choisir un message">
+          <button type="button" data-ton="rose" aria-pressed="true">Je t'aime</button>
+          <button type="button" data-ton="dahlia" aria-pressed="false">Merci</button>
+          <button type="button" data-ton="pensees" aria-pressed="false">Je pense à toi</button>
+          <button type="button" data-ton="iris" aria-pressed="false">Bonne nouvelle</button>
+          <button type="button" data-ton="pavot" aria-pressed="false">Courage</button>
+        </div>
+        <p class="sens" aria-live="polite">La rose cent-feuilles, celle des peintres. Elle dit l'amour sans détour.</p>
+        <a class="bouton" href="tel:+33139154707">Demander ce bouquet</a>
+      </div>
+      <figure><img src="fleurs/rose.webp" alt="Rose cent-feuilles, gravure de Redouté"><span class="papillon roux" aria-hidden="true"><img src="fleurs/papillon-roux.webp" alt=""></span></figure>
+    </section>
+
+    <section class="serre" aria-labelledby="t-serre">
+      <h2 id="t-serre">Les prochains jours à fleurir</h2>
+      <div class="arches"><!--ARCHES-->
+        <button type="button" data-fete="valentin"><span class="vitre"><img src="images/valentin.webp" width="896" height="1120" loading="lazy" alt="Roses rouges dans du papier noir (image d'illustration)"></span><span class="nom">Saint-Valentin</span><span class="dans"></span><span class="geste">Me le rappeler</span></button>
+        <button type="button" data-fete="meres"><span class="vitre"><img src="images/meres.webp" width="896" height="1120" loading="lazy" alt="Pivoines roses et blanches (image d'illustration)"></span><span class="nom">Fête des mères</span><span class="dans"></span><span class="geste">Me le rappeler</span></button>
+        <button type="button" data-fete="toussaint"><span class="vitre"><img src="images/toussaint.webp" width="896" height="1120" loading="lazy" alt="Chrysanthèmes orange et blancs (image d'illustration)"></span><span class="nom">Toussaint</span><span class="dans"></span><span class="geste">Me le rappeler</span></button>
+        <button type="button" data-fete="noel"><span class="vitre"><img src="images/noel.webp" width="896" height="1120" loading="lazy" alt="Amaryllis rouges et sapin (image d'illustration)"></span><span class="nom">Noël</span><span class="dans"></span><span class="geste">Me le rappeler</span></button>
+      <!--/ARCHES--></div>
+    </section>
+
+    <section class="planter" id="jardin" aria-labelledby="t-jardin">
+      <div class="planter-haut">
+        <h2 id="t-jardin">Plantez votre jardin</h2>
+        <p class="chapo">Chaque personne que vous aimez devient une fleur. Une semaine avant sa date, on vous écrit.</p>
+        <noscript><p>Ce questionnaire a besoin de JavaScript. Appelez-nous au <a href="tel:+33139154707">01 39 15 47 07</a>, on note vos dates.</p></noscript>
+        <form id="f" novalidate>
+          <fieldset data-pas>
+            <legend tabindex="-1">Qui aimez-vous fleurir&nbsp;?</legend>
+            <div class="choix" id="qui"></div>
+            <label class="autre">Quelqu'un d'autre <input name="autre" maxlength="30" placeholder="Inès, ma sœur, mes voisins"></label>
+          </fieldset>
+          <fieldset data-pas>
+            <legend tabindex="-1">Quel jour faut-il y penser&nbsp;?</legend>
+            <p class="aide">Le jour et le mois suffisent. Laissez vide ce que vous ne savez pas.</p>
+            <div id="jours"></div>
+          </fieldset>
+          <fieldset data-pas>
+            <legend tabindex="-1">Et dans l'année, on vous rappelle quoi&nbsp;?</legend>
+            <div class="choix" id="fetes"></div>
+          </fieldset>
+          <fieldset data-pas>
+            <legend tabindex="-1">Les fleurs, chez vous, c'est surtout pour…</legend>
+            <div class="choix" id="raison"></div>
+          </fieldset>
+          <fieldset data-pas>
+            <legend tabindex="-1">Où vous écrire&nbsp;?</legend>
+            <div class="duo">
+              <label>Prénom <input name="prenom" autocomplete="given-name" maxlength="40" required></label>
+              <label>Courriel <input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+            </div>
+            <label class="accord"><input type="checkbox" name="accord" required>
+              <span>J'accepte de recevoir des courriels d'Aux Fleurs de la Gare avant mes dates. Un lien dans chaque message me désinscrit.</span></label>
+            <p class="petit">Démonstration : rien n'est envoyé, aucune inscription n'est faite.</p>
+          </fieldset>
+          <p class="erreur" role="alert"></p>
+          <div class="marche">
+            <button class="discret" type="button" id="retour" hidden>Retour</button>
+            <button class="bouton" type="submit" id="suite" disabled>Continuer</button>
+            <span class="ou" id="ou"></span>
+          </div>
+        </form>
+        <div class="fini" id="fini" hidden>
+          <h3 tabindex="-1"></h3>
+          <article class="lettre">
+            <p class="quand"></p>
+            <h4></h4>
+            <p class="corps"></p>
+            <img src="fleurs/pivoine.webp" alt="">
+          </article>
+          <p class="petit">Démonstration : rien n'est envoyé, vos réponses restent dans ce navigateur.</p>
+          <button class="discret" type="button" id="modifier">Modifier mon jardin</button>
+          <button class="discret" type="button" id="effacer">Tout effacer</button>
+        </div>
+      </div>
+      <div class="parterre"><ul id="parterre" aria-label="Votre jardin"></ul></div>
+    </section>
+
+    <section class="boutique" aria-labelledby="t-boutique">
+      <img src="images/quai.webp" width="1344" height="756" loading="lazy" alt="Des seaux de tulipes, renoncules, roses et anémones vus de dessus (image d'illustration)">
+      <div>
+        <h2 id="t-boutique">Venez sentir les vraies</h2>
+        <p>4,5 sur 5 pour 109 avis Google, au 24 décembre 2026.</p>
+        <a class="bouton" href="#venir">Trouver la boutique</a>
+      </div>
+    </section>
+
+    <section class="dehors" aria-labelledby="t-dehors">
+      <div class="dehors-texte">
+        <h2 id="t-dehors">On s'occupe aussi du vrai jardin</h2>
+        <ul><li>Taille de haies</li><li>Gazon en rouleau</li><li>Plantations</li><li>Élagage</li><li>Abattage</li><li>Dessouchage</li></ul>
+        <a class="bouton" href="tel:+33139154707">Demander un passage</a>
+      </div>
+      <figure><img src="images/jardin.webp" width="1344" height="756" loading="lazy" alt="Haie taillée et pelouse neuve devant des pavillons"><figcaption>Image d'illustration</figcaption></figure>
+      <img class="liane" src="fleurs/rosier.webp" loading="lazy" alt="">
+    </section>
+
+    <section class="venir" id="venir" aria-labelledby="t-venir">
+      <div class="train">
+        <video id="train" src="video/train.mp4" poster="images/train-ferme.webp" width="1280" height="720" muted playsinline preload="none" aria-label="Un train bleu à quai ouvre ses portes, des centaines de fleurs débordent sur le quai (image d'illustration)"></video>
+        <button class="rejouer" type="button" id="rejouer" hidden>Ouvrir les portes</button>
+      </div>
+      <div class="adresse">
+        <h2 id="t-venir">Juste en face de la gare</h2>
+        <address>96 place André Malraux, 78800 Houilles</address>
+        <dl><div><dt>Lundi au samedi</dt><dd>9 h à 20 h 30</dd></div><div><dt>Dimanche</dt><dd>9 h à 19 h</dd></div></dl>
+        <p class="actions">
+          <a class="bouton" href="https://www.google.com/maps/dir/?api=1&amp;destination=96+place+Andr%C3%A9+Malraux+78800+Houilles" rel="noopener">Itinéraire</a>
+          <a class="bouton clair" href="tel:+33139154707">Appeler</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="haie" aria-hidden="true"><!--HAIE--><img src="fleurs/laurier-rose.webp" loading="lazy" alt=""><img src="fleurs/narcisses.webp" loading="lazy" alt=""><img src="fleurs/rose-mousseuse.webp" loading="lazy" alt=""><img src="fleurs/iris.webp" loading="lazy" alt=""><img src="fleurs/pivoine-blanche.webp" loading="lazy" alt=""><img src="fleurs/lychnis.webp" loading="lazy" alt=""><img src="fleurs/jacinthe-bleue.webp" loading="lazy" alt=""><img src="fleurs/rose-pale.webp" loading="lazy" alt=""><img src="fleurs/camelia.webp" loading="lazy" alt=""><img src="fleurs/campanule.webp" loading="lazy" alt=""><img src="fleurs/pivoine.webp" loading="lazy" alt=""><img src="fleurs/rose-jaune.webp" loading="lazy" alt=""><img src="fleurs/iris-bleu.webp" loading="lazy" alt=""><img src="fleurs/oeillets.webp" loading="lazy" alt=""><img src="fleurs/rosier.webp" loading="lazy" alt=""><!--/HAIE--></div>
+    <p class="nom">Aux Fleurs de la Gare</p>
+    <p>Démonstration non officielle : rien n'est envoyé. <a href="atelier.html">Côté boutique</a> <a href="mentions-legales.html">Mentions légales et crédits</a></p>
+  </footer>
+  <a class="appel-bas" href="tel:+33139154707">Appeler la boutique</a>
+
+  <script src="js/gsap.min.js" defer></script>
+  <script src="js/ScrollTrigger.min.js" defer></script>
+  <script src="js/dates.js" defer></script>
+  <script src="js/petales.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

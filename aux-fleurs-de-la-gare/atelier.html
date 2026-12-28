@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Côté boutique : les bouquets du mois (démonstration)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="boutique-page">
+  <main class="page">
+    <p><a href="index.html">Retour au site</a></p>
+    <h1>Les bouquets du mois</h1>
+    <p>Vos clients qui fêtent quelqu'un dans les 30 jours. Chacun reçoit son courriel une semaine avant, et vous savez quoi commander.</p>
+    <ol class="plates" id="liste"></ol>
+    <p>Nadia, Marc et Inès sont inventés pour la démonstration.</p>
+
+    <h2>La carte du comptoir</h2>
+    <p>Au moment de payer : « On vous le rappelle l'an prochain ? » Le client scanne et plante ses dates.</p>
+    <div class="carte">
+      <img src="fleurs/rose-pale.webp" alt=""><img src="fleurs/campanule.webp" alt="">
+      <strong>Qui aimez-vous fleurir&nbsp;?</strong>
+      <p>Donnez-nous sa date, on vous écrit une semaine avant.</p>
+      <p class="qr">Code à scanner ajouté à la mise en ligne</p>
+      <p class="signe">Aux Fleurs de la Gare</p>
+      <p>96 place André Malraux, Houilles</p>
+    </div>
+    <button class="bouton" type="button" onclick="print()">Imprimer la carte</button>
+  </main>
+  <script src="js/dates.js"></script>
+  <script>
+    // Clients inventés, à des écarts fixes d'aujourd'hui, plus le jardin planté sur cet appareil.
+    const exemples = [[8, 'Nadia', "l'anniversaire de sa mère", 'pivoine'], [11, 'Marc', 'son mariage', 'rosier'], [19, 'Inès', "l'anniversaire de Sam", 'tulipe']].map(([n, nom, quoi, fleur]) => ({ d: Dates.plus(new Date(), n), nom, quoi, fleur }));
+    let moi = null; try { moi = JSON.parse(localStorage.getItem(Dates.CLE)); } catch {}
+    const miens = !moi?.personnes ? [] : [
+      ...moi.fetes.map(id => ({ d: Dates.fete(id), nom: moi.prenom, quoi: Dates.FETES.find(f => f.id === id).nom, fleur: 'rose' })),
+      ...moi.dates.map(x => ({ d: Dates.perso(x.j, x.m), nom: moi.prenom, quoi: x.nom, fleur: x.fleur })),
+    ];
+    const liste = document.getElementById('liste');
+    [...exemples, ...miens].filter(e => Dates.dans(e.d) <= 30).sort((a, b) => a.d - b.d).forEach(e => {
+      const li = document.createElement('li'), img = new Image(), n = Dates.dans(e.d);
+      img.src = `fleurs/${e.fleur}.webp`; img.alt = '';
+      const t = (tag, texte) => Object.assign(document.createElement(tag), { textContent: texte });
+      li.append(img, t('b', e.nom), t('span', e.quoi), t('span', Dates.ecrit(e.d)), t('span', n ? `dans ${n} jour${n > 1 ? 's' : ''}` : "aujourd'hui"));
+      liste.append(li);
+    });
+  </script>
+</body>
+</html>
