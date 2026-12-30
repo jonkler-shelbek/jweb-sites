@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Horlogerie Ras Bijouterie, 62 rue Royale à Versailles</title>
+  <meta name="description" content="M. Ras répare montres et pendules sur place, crée et transforme les bijoux, au 62 rue Royale à Versailles. Site de démonstration.">
+  <meta name="theme-color" content="#0a1124">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/gilda-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/avant.js"></script>
+  <script src="js/gsap.min.js" defer></script>
+  <script src="js/ScrollTrigger.min.js" defer></script>
+  <script src="js/blason.js" defer></script>
+  <script src="js/atelier3d.js" defer></script>
+  <script src="js/page.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#preuve">Passer le récit de la montre</a>
+  <header class="tete">
+    <a class="nom" href="#montre">Ras<span class="lu"> horlogerie bijouterie, haut de page</span></a>
+    <p class="demo">Démonstration</p>
+    <nav aria-label="Rubriques">
+      <a href="#montre">Montres</a>
+      <a href="#pendules">Pendules</a>
+      <a href="#bijoux">Bijoux</a>
+      <a href="#venir">Venir</a>
+    </nav>
+    <a class="bouton appel" href="tel:+33139501392"><span class="long">Appeler l’atelier</span><span class="court"><span class="num">01 39 50 13 92</span></span></a>
+  </header>
+
+  <main>
+    <section id="montre" class="recit" data-fond="nuit" aria-label="La remise en marche d’une montre">
+      <div class="scene">
+        <div class="rosace" aria-hidden="true"></div>
+        <picture class="affiche">
+          <source media="(max-aspect-ratio: 1/1)" srcset="images/montre/affiche-haute.webp" width="800" height="1001">
+          <img src="images/montre/affiche-large.webp" width="898" height="1000" alt="Montre-bracelet en or, cadran bleu nuit à phase de lune, bracelet de cuir brun (image de synthèse)" fetchpriority="high">
+        </picture>
+        <canvas id="toile-montre" aria-hidden="true"></canvas>
+        <div class="etiquettes" aria-hidden="true">
+          <span data-piece="balancier">balancier</span><span data-piece="rubis">rubis</span><span data-piece="rouage">rouage</span><span data-piece="barillet">barillet</span><span data-piece="platine">platine</span><span data-piece="cadran">cadran</span>
+        </div>
+        <div class="actes">
+          <div class="acte premier actif" data-de="-1" data-a=".115">
+            <h1>Votre montre <em>reprend vie.</em></h1>
+            <p>Horloger et bijoutier au 62 rue Royale, à Versailles. M.&nbsp;Ras répare montres, pendules et bijoux.</p>
+            <div class="gestes">
+              <a class="bouton heros" href="tel:+33139501392">Appeler l’atelier</a>
+              <button class="bouton second" type="button" id="voir">Voir l’intérieur</button>
+            </div>
+          </div>
+          <div class="acte" data-de=".145" data-a=".29" data-plan="deux">
+            <h2>On <em>l’ouvre.</em></h2>
+            <p>Le bracelet s’enlève, le fond se dévisse. Dessous, un mouvement terni que peu de propriétaires ont vu.</p>
+            <img class="fixe" src="images/montre/ouverte.webp" width="675" height="805" alt="La montre retournée, sans bracelet, fond ouvert sur son mouvement (image de synthèse)" loading="lazy">
+          </div>
+          <div class="acte" data-de=".318" data-a=".455" data-plan="bas">
+            <h2>Tout <em>se démonte.</em></h2>
+            <p>L’horloger sort les pièces une à une. Les points rouges sont des rubis.</p>
+            <img class="fixe" src="images/montre/demontee.webp" width="1215" height="578" alt="Les pièces de la montre écartées les unes des autres : balancier, rubis, rouage, barillet, platine (image de synthèse)" loading="lazy">
+          </div>
+          <div class="acte" data-de=".475" data-a=".625" data-plan="bas">
+            <h2>L’éclat <em>revient.</em></h2>
+            <p>La vieille huile s’en va. L’acier retrouve son bleu, le laiton son jaune.</p>
+            <img class="fixe" src="images/montre/nettoyee.webp" width="1257" height="526" alt="Les mêmes pièces, nettoyées et brillantes (image de synthèse)" loading="lazy">
+          </div>
+          <div class="acte" data-de=".65" data-a=".82">
+            <h2>Son cœur <em>bat.</em></h2>
+            <p>Le balancier va, revient. Cinq battements par seconde.</p>
+            <button class="bouton second" type="button" id="son" aria-pressed="false">Écouter le tic-tac</button>
+            <img class="fixe" src="images/montre/balancier.webp" width="680" height="680" alt="Le balancier en gros plan, avec son spiral bleu (image de synthèse)" loading="lazy">
+          </div>
+          <div class="acte final" data-de=".85" data-a="2" data-plan="deux">
+            <h2>Elle <em>repart.</em></h2>
+            <p id="heure-vraie">Remontée, réglée, prête à retrouver votre poignet.</p>
+            <a class="bouton" href="tel:+33139501392">Appeler le <span class="num">01 39 50 13 92</span></a>
+            <img class="fixe" src="images/montre/repartie.webp" width="724" height="1000" alt="La montre propre, à l’endroit, aiguilles en marche (image de synthèse)" loading="lazy">
+          </div>
+        </div>
+        <button class="bouton pause" type="button" id="pause" aria-pressed="false">Pause</button>
+      </div>
+    </section>
+
+    <section id="preuve" data-fond="ivoire">
+      <div class="preuve-tete">
+        <h2 class="monte">46 avis, <em>5 sur 5.</em></h2>
+        <p class="monte">Relevé sur Google le 25 décembre 2026. <span class="avec-js">Touchez une roue pour lire l’avis.</span></p>
+      </div>
+      <div class="train">
+        <figure class="roue a">
+          <img class="dents" src="images/rouage/dents-60.webp" width="1100" height="1100" alt="" loading="lazy" decoding="async">
+          <div class="plat">
+            <p class="face" aria-hidden="true"><span class="dit">« garde l'heure à la perfection »</span> <b>Jean-Christophe Baptiste</b> <span class="quoi">une montre de poche de famille</span><span class="lire">Lire l’avis</span></p>
+            <div class="dos" id="avis-a"><blockquote><p>« Très belle restauration de la montre de poche de mon arrière-grand-père. Aussi bien à l'extérieur que le calibre. Elle fonctionne quotidiennement et garde l'heure à la perfection, très surprenant vu l'ancienneté de ce genre de mécanisme. Beau travail. »</p></blockquote><figcaption><b>Jean-Christophe Baptiste</b> Avis Google, visite de mars 2025</figcaption><span class="lire" aria-hidden="true">Refermer</span></div>
+            <button class="tourne" type="button" aria-expanded="false" aria-controls="avis-a"><span class="lu">Lire l’avis de Jean-Christophe Baptiste</span></button>
+          </div>
+        </figure>
+        <div class="roue n">
+          <img class="dents" src="images/rouage/dents-30.webp" width="560" height="560" alt="" loading="lazy" decoding="async">
+          <div class="plat"><p class="face"><strong>5,0</strong> <span>sur 46 avis Google</span></p></div>
+        </div>
+        <figure class="roue b">
+          <img class="dents" src="images/rouage/dents-50.webp" width="920" height="920" alt="" loading="lazy" decoding="async">
+          <div class="plat">
+            <p class="face" aria-hidden="true"><span class="dit">« un travail nickel »</span> <b>Virginie Emmanuelle</b> <span class="quoi">de petits bijoux</span><span class="lire">Lire l’avis</span></p>
+            <div class="dos" id="avis-b"><blockquote><p>« Des avis honnêtes, des réparations abordables, des produits de qualité, un contact simple, un travail nickel, le tout, même lorsqu'il ne s'agit que de petits bijoux modestes : parfait, continuez, s'il vous plaît ! Merci. »</p></blockquote><figcaption><b>Virginie Emmanuelle</b> Avis Google, visite de mai 2026</figcaption><span class="lire" aria-hidden="true">Refermer</span></div>
+            <button class="tourne" type="button" aria-expanded="false" aria-controls="avis-b"><span class="lu">Lire l’avis de Virginie Emmanuelle</span></button>
+          </div>
+        </figure>
+        <figure class="roue c">
+          <img class="dents" src="images/rouage/dents-36.webp" width="680" height="680" alt="" loading="lazy" decoding="async">
+          <div class="plat">
+            <p class="face" aria-hidden="true"><span class="dit">« pendule réparée parfaitement »</span> <b>Paul le bouteiller</b><span class="lire">Lire l’avis</span></p>
+            <div class="dos" id="avis-c"><blockquote><p>« pendule réparée parfaitement. accueil très sympathique avec toujours le sourire. »</p></blockquote><figcaption><b>Paul le bouteiller</b> Avis Google, visite de juin 2026</figcaption><span class="lire" aria-hidden="true">Refermer</span></div>
+            <button class="tourne" type="button" aria-expanded="false" aria-controls="avis-c"><span class="lu">Lire l’avis de Paul le bouteiller</span></button>
+          </div>
+        </figure>
+        <figure class="roue d">
+          <img class="dents" src="images/rouage/dents-34.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+          <div class="plat">
+            <p class="face" aria-hidden="true"><span class="dit">« Très gentil vendeur »</span> <b>Adèle Nguyen</b><span class="lire">Lire l’avis</span></p>
+            <div class="dos" id="avis-d"><blockquote><p>« Très gentil vendeur et service rapide, je recommande fortement ! »</p></blockquote><figcaption><b>Adèle Nguyen</b> Avis Google, visite de septembre 2026</figcaption><span class="lire" aria-hidden="true">Refermer</span></div>
+            <button class="tourne" type="button" aria-expanded="false" aria-controls="avis-d"><span class="lu">Lire l’avis d’Adèle Nguyen</span></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pendules" data-fond="vert">
+      <div class="galerie">
+        <div class="piste">
+          <div class="ouverture">
+            <img class="avant" src="images/pendules/1745.webp" width="418" height="875" alt="" loading="lazy" decoding="async">
+            <h2>Pendules de <em>toutes époques.</em></h2>
+            <p>M.&nbsp;Ras les restaure à l’atelier. De 1640 à 1929, sept pendules de musée défilent ici. Laquelle ressemble à la vôtre ?</p>
+          </div>
+        <figure class="pendule" data-an="1640">
+          <img src="images/pendules/1640.webp" width="543" height="924" alt="Pendule de table en forme de tour, vers 1640, pièce du Rijksmuseum d’Amsterdam" loading="lazy" decoding="async">
+          <figcaption><strong>Pendule de table en forme de tour</strong> vers&nbsp;1640<small>Illustration. Rijksmuseum, CC0, BK‑NM‑7471</small></figcaption>
+        </figure>
+        <figure class="pendule" data-an="1720">
+          <img src="images/pendules/1720.webp" width="370" height="925" alt="Pendule sur console, écaille et laiton, vers 1715–1730, pièce du Rijksmuseum d’Amsterdam" loading="lazy" decoding="async">
+          <figcaption><strong>Pendule sur console, écaille et laiton</strong> <span class="insec">vers 1715–1730</span><small>Illustration. Rijksmuseum, CC0, BK‑NM‑13187</small></figcaption>
+        </figure>
+        <figure class="pendule" data-an="1745">
+          <img src="images/pendules/1745.webp" width="418" height="875" alt="Pendule rocaille en bronze doré, vers 1745–1749, pièce du Rijksmuseum d’Amsterdam" loading="lazy" decoding="async">
+          <figcaption><strong>Pendule rocaille en bronze doré</strong> <span class="insec">vers 1745–1749</span><small>Illustration. Rijksmuseum, CC0, BK‑NM‑12289‑1</small></figcaption>
+        </figure>
+        <figure class="pendule" data-an="1780">
+          <img src="images/pendules/1780.webp" width="454" height="848" alt="Pendule en forme de pagode, vers 1780, pièce du Rijksmuseum d’Amsterdam" loading="lazy" decoding="async">
+          <figcaption><strong>Pendule en forme de pagode</strong> vers&nbsp;1780<small>Illustration. Rijksmuseum, CC0, BK‑1997‑40</small></figcaption>
+        </figure>
+        <figure class="pendule" data-an="1800">
+          <img src="images/pendules/1800.webp" width="537" height="850" alt="Pendule de La Haye, vers 1800, pièce du Rijksmuseum d’Amsterdam" loading="lazy" decoding="async">
+          <figcaption><strong>Pendule de La Haye</strong> vers&nbsp;1800<small>Illustration. Rijksmuseum, CC0, BK‑NM‑12905‑E</small></figcaption>
+        </figure>
+        <figure class="pendule" data-an="1905">
+          <img src="images/pendules/1905.webp" width="552" height="795" alt="Pendule en laiton, vers 1905, pièce du Rijksmuseum d’Amsterdam" loading="lazy" decoding="async">
+          <figcaption><strong>Pendule en laiton</strong> vers&nbsp;1905<small>Illustration. Rijksmuseum, CC0, BK‑1977‑108</small></figcaption>
+        </figure>
+        <figure class="pendule" data-an="1929">
+          <img src="images/pendules/1929.webp" width="855" height="776" alt="Pendule Art déco, 1929, pièce du Rijksmuseum d’Amsterdam" loading="lazy" decoding="async">
+          <figcaption><strong>Pendule Art déco</strong> 1929<small>Illustration. Rijksmuseum, CC0, BK‑1972‑109</small></figcaption>
+        </figure>
+          <div class="cloture">
+            <p class="grande">La vôtre a quel âge ?</p>
+            <p>Dites ce que vous savez d’elle au téléphone, puis passez rue Royale.</p>
+            <a class="bouton" href="#appel">Préparer mon appel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bijoux" data-fond="noir">
+      <div class="bijoux-tete">
+        <h2 class="monte">Gravez <em>votre chevalière.</em></h2>
+        <p class="monte">Le graveur n’a pas de couleurs, il a des traits. Couchés, ils disent le bleu ; debout, le rouge. <span class="avec-js">Composez votre blason, la gravure suit aussitôt.</span></p>
+      </div>
+      <div class="etabli">
+        <div class="vitrine">
+          <canvas id="toile-bague" aria-hidden="true"></canvas>
+          <img class="bague-fixe" src="images/chevaliere.webp" width="800" height="800" alt="Chevalière en or gravée d’un écu à chevron et fleur de lys (image de synthèse)" loading="lazy">
+          <canvas id="dessin" width="768" height="768" role="img" aria-label="Dessin du blason"></canvas>
+          <label class="tour"><span>Tourner la bague</span> <input type="range" id="tourner" min="-180" max="180" value="-20"></label>
+        </div>
+        <form class="graveur" id="graveur">
+          <div class="onglets" role="tablist" aria-label="Réglages du blason">
+            <button type="button" role="tab" id="o-forme" aria-controls="p-forme" aria-selected="true">Découpe</button>
+            <button type="button" role="tab" id="o-fond" aria-controls="p-fond" aria-selected="false" tabindex="-1">Fond</button>
+            <button type="button" role="tab" id="o-ton" aria-controls="seconde" aria-selected="false" tabindex="-1">Second ton</button>
+            <button type="button" role="tab" id="o-motif" aria-controls="p-motif" aria-selected="false" tabindex="-1">Emblème</button>
+          </div>
+          <div class="panneaux">
+          <fieldset id="p-forme" role="tabpanel" aria-labelledby="o-forme"><legend class="lu">Découpe de l’écu</legend><div class="puces">
+            <label class="puce"><input type="radio" name="partition" value="plein"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Uni<small>plein champ</small></span></label>
+            <label class="puce"><input type="radio" name="partition" value="parti"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Parti<small>coupé debout</small></span></label>
+            <label class="puce"><input type="radio" name="partition" value="coupe"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Coupé<small>coupé couché</small></span></label>
+            <label class="puce"><input type="radio" name="partition" value="ecartele"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Écartelé<small>en quatre</small></span></label>
+            <label class="puce"><input type="radio" name="partition" value="chevron" checked><canvas width="112" height="112" aria-hidden="true"></canvas><span>Chevron<small>en pointe</small></span></label>
+            <label class="puce"><input type="radio" name="partition" value="pal"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Pal<small>bande debout</small></span></label>
+            <label class="puce"><input type="radio" name="partition" value="fasce"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Fasce<small>bande couchée</small></span></label>
+            <label class="puce"><input type="radio" name="partition" value="bande"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Bande<small>en biais</small></span></label>
+          </div></fieldset>
+          <fieldset id="p-fond" role="tabpanel" aria-labelledby="o-fond"><legend class="lu">Couleur du fond</legend><div class="puces">
+            <label class="puce"><input type="radio" name="c1" value="azur" checked><canvas width="112" height="112" aria-hidden="true"></canvas><span>Azur<small>bleu</small></span></label>
+            <label class="puce"><input type="radio" name="c1" value="gueules"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Gueules<small>rouge</small></span></label>
+            <label class="puce"><input type="radio" name="c1" value="sable"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Sable<small>noir</small></span></label>
+            <label class="puce"><input type="radio" name="c1" value="sinople"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Sinople<small>vert</small></span></label>
+            <label class="puce"><input type="radio" name="c1" value="pourpre"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Pourpre<small>violet</small></span></label>
+            <label class="puce"><input type="radio" name="c1" value="or"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Or<small>jaune</small></span></label>
+            <label class="puce"><input type="radio" name="c1" value="argent"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Argent<small>blanc</small></span></label>
+          </div></fieldset>
+          <fieldset id="seconde" role="tabpanel" aria-labelledby="o-ton"><legend class="lu">Second ton</legend><p class="uni" id="uni" hidden>Un écu uni n’a qu’un seul ton. Choisissez une autre découpe pour en ajouter un.</p><div class="puces">
+            <label class="puce"><input type="radio" name="c2" value="azur"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Azur<small>bleu</small></span></label>
+            <label class="puce"><input type="radio" name="c2" value="gueules"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Gueules<small>rouge</small></span></label>
+            <label class="puce"><input type="radio" name="c2" value="sable"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Sable<small>noir</small></span></label>
+            <label class="puce"><input type="radio" name="c2" value="sinople"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Sinople<small>vert</small></span></label>
+            <label class="puce"><input type="radio" name="c2" value="pourpre"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Pourpre<small>violet</small></span></label>
+            <label class="puce"><input type="radio" name="c2" value="or" checked><canvas width="112" height="112" aria-hidden="true"></canvas><span>Or<small>jaune</small></span></label>
+            <label class="puce"><input type="radio" name="c2" value="argent"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Argent<small>blanc</small></span></label>
+          </div></fieldset>
+          <fieldset id="p-motif" role="tabpanel" aria-labelledby="o-motif"><legend class="lu">Emblème au centre</legend><div class="puces">
+            <label class="puce"><input type="radio" name="motif" value="lys" checked><canvas width="112" height="112" aria-hidden="true"></canvas><span>Lys</span></label>
+            <label class="puce"><input type="radio" name="motif" value="etoile"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Étoile</span></label>
+            <label class="puce"><input type="radio" name="motif" value="croissant"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Croissant</span></label>
+            <label class="puce"><input type="radio" name="motif" value="tour"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Tour</span></label>
+            <label class="puce"><input type="radio" name="motif" value="clef"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Clef</span></label>
+            <label class="puce"><input type="radio" name="motif" value="initiales"><canvas width="112" height="112" aria-hidden="true"></canvas><span>Initiales</span></label>
+          </div>
+          <label class="initiales" id="zone-initiales" hidden>Vos initiales <input type="text" id="initiales" maxlength="3" value="R" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></fieldset>
+          </div>
+          <p class="lecture" role="status" id="lecture"></p>
+          <button class="bouton" type="submit">Enregistrer mon dessin</button>
+        </form>
+        <p class="sans-js">Azur : traits couchés. Gueules : traits debout. Sable : traits croisés. Or : points. Argent : métal nu.</p>
+      </div>
+      <p class="metier monte">M.&nbsp;Ras grave les armoiries sur chevalière. Il crée aussi des bijoux, répare et transforme ceux que vous avez déjà.</p>
+    </section>
+
+    <section id="appel" data-fond="nuit">
+      <img class="etabli-nuit" src="images/etabli.webp" width="1344" height="756" alt="Un établi d’horloger la nuit, sous une lampe : montre de poche ouverte, brucelles et loupe (illustration)" loading="lazy" decoding="async">
+      <p class="mention">Illustration</p>
+      <h2 class="monte">Que lui dire <em>au téléphone ?</em></h2>
+      <form id="phrase" class="phrase monte">
+        <p>Bonjour, j’ai <label><span class="lu">Votre objet</span><select id="objet"></select></label> <span class="insec"><label><span class="lu">Son problème</span><select id="panne"></select></label>.</span> <span id="fin">Pouvez-vous la regarder ?</span></p>
+      </form>
+      <p class="phrase-fixe">« Bonjour, j’ai une montre qui s’est arrêtée. Pouvez-vous la regarder ? »</p>
+      <div class="gestes monte">
+        <a class="bouton" href="tel:+33139501392">Appeler le <span class="num">01 39 50 13 92</span></a>
+        <button class="bouton second avec-js" type="button" id="copier">Copier la phrase</button>
+        <a class="bouton second" id="courriel" href="mailto:bijouterieras@gmail.com">L’envoyer par courriel</a>
+      </div>
+      <p class="lu" role="status" id="copie"></p>
+    </section>
+
+    <section id="venir" data-fond="ivoire">
+      <div class="infos">
+        <h2 class="monte">Passez <em>rue Royale.</em></h2>
+        <p class="etat monte" id="etat" role="status" hidden></p>
+        <address class="monte">62 rue Royale, 78000 Versailles<br>quartier Saint-Louis</address>
+        <p class="horaires monte">Du mardi au samedi<br><span>10 h – 12 h 30</span> et <span>14 h – 18 h</span></p>
+        <p class="monte"><span id="fermes">Fermé les 29 et 30 décembre 2026. </span>Un jour férié, appelez avant de venir.</p>
+        <div class="gestes monte">
+          <a class="bouton" href="https://www.google.com/maps/dir/?api=1&amp;destination=62+rue+Royale%2C+78000+Versailles" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire</a>
+          <a class="bouton second" href="tel:+33139501392"><span class="num">01 39 50 13 92</span></a>
+        </div>
+      </div>
+      <svg class="cadran" viewBox="0 0 400 400" role="img" aria-label="Cadran des heures d’ouverture : de 10 h à 12 h 30, puis de 14 h à 18 h">
+        <circle cx="200" cy="200" r="198" fill="#070c1a" stroke="#d8b673" stroke-width="2"/>
+        <g fill="none" stroke="#d8b673" stroke-width=".5" stroke-opacity=".4"><circle cx="258.0" cy="200.0" r="44"/><circle cx="257.5" cy="207.6" r="44"/><circle cx="256.0" cy="215.0" r="44"/><circle cx="253.6" cy="222.2" r="44"/><circle cx="250.2" cy="229.0" r="44"/><circle cx="246.0" cy="235.3" r="44"/><circle cx="241.0" cy="241.0" r="44"/><circle cx="235.3" cy="246.0" r="44"/><circle cx="229.0" cy="250.2" r="44"/><circle cx="222.2" cy="253.6" r="44"/><circle cx="215.0" cy="256.0" r="44"/><circle cx="207.6" cy="257.5" r="44"/><circle cx="200.0" cy="258.0" r="44"/><circle cx="192.4" cy="257.5" r="44"/><circle cx="185.0" cy="256.0" r="44"/><circle cx="177.8" cy="253.6" r="44"/><circle cx="171.0" cy="250.2" r="44"/><circle cx="164.7" cy="246.0" r="44"/><circle cx="159.0" cy="241.0" r="44"/><circle cx="154.0" cy="235.3" r="44"/><circle cx="149.8" cy="229.0" r="44"/><circle cx="146.4" cy="222.2" r="44"/><circle cx="144.0" cy="215.0" r="44"/><circle cx="142.5" cy="207.6" r="44"/><circle cx="142.0" cy="200.0" r="44"/><circle cx="142.5" cy="192.4" r="44"/><circle cx="144.0" cy="185.0" r="44"/><circle cx="146.4" cy="177.8" r="44"/><circle cx="149.8" cy="171.0" r="44"/><circle cx="154.0" cy="164.7" r="44"/><circle cx="159.0" cy="159.0" r="44"/><circle cx="164.7" cy="154.0" r="44"/><circle cx="171.0" cy="149.8" r="44"/><circle cx="177.8" cy="146.4" r="44"/><circle cx="185.0" cy="144.0" r="44"/><circle cx="192.4" cy="142.5" r="44"/><circle cx="200.0" cy="142.0" r="44"/><circle cx="207.6" cy="142.5" r="44"/><circle cx="215.0" cy="144.0" r="44"/><circle cx="222.2" cy="146.4" r="44"/><circle cx="229.0" cy="149.8" r="44"/><circle cx="235.3" cy="154.0" r="44"/><circle cx="241.0" cy="159.0" r="44"/><circle cx="246.0" cy="164.7" r="44"/><circle cx="250.2" cy="171.0" r="44"/><circle cx="253.6" cy="177.8" r="44"/><circle cx="256.0" cy="185.0" r="44"/><circle cx="257.5" cy="192.4" r="44"/></g>
+        <g fill="none" stroke="#d8b673"><circle cx="200" cy="200" r="169"/><circle cx="200" cy="200" r="157"/><path d="M200 31V43" transform="rotate(0 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(6 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(12 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(18 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(24 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(30 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(36 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(42 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(48 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(54 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(60 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(66 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(72 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(78 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(84 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(90 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(96 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(102 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(108 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(114 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(120 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(126 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(132 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(138 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(144 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(150 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(156 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(162 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(168 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(174 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(180 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(186 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(192 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(198 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(204 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(210 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(216 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(222 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(228 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(234 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(240 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(246 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(252 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(258 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(264 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(270 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(276 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(282 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(288 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(294 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(300 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(306 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(312 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(318 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(324 200 200)" stroke-width="0.8"/><path d="M200 31V43" transform="rotate(330 200 200)" stroke-width="2.4"/><path d="M200 33V41" transform="rotate(336 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(342 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(348 200 200)" stroke-width="0.8"/><path d="M200 33V41" transform="rotate(354 200 200)" stroke-width="0.8"/></g>
+        <g class="arcs" fill="none" stroke="#d8b673" stroke-width="13"><path pathLength="1" d="M41.5 108.5A183 183 0 0 1 247.4 23.2"/><path pathLength="1" d="M358.5 108.5A183 183 0 0 1 200.0 383.0"/></g>
+        <g class="chiffres" fill="#f5f1e6" text-anchor="middle"><text transform="translate(200.0 68.0) rotate(0)" dy=".35em">XII</text><text transform="translate(266.0 85.7) rotate(30)" dy=".35em">I</text><text transform="translate(314.3 134.0) rotate(60)" dy=".35em">II</text><text transform="translate(332.0 200.0) rotate(90)" dy=".35em">III</text><text transform="translate(314.3 266.0) rotate(-60)" dy=".35em">IIII</text><text transform="translate(266.0 314.3) rotate(-30)" dy=".35em">V</text><text transform="translate(200.0 332.0) rotate(0)" dy=".35em">VI</text><text transform="translate(134.0 314.3) rotate(30)" dy=".35em">VII</text><text transform="translate(85.7 266.0) rotate(60)" dy=".35em">VIII</text><text transform="translate(68.0 200.0) rotate(270)" dy=".35em">IX</text><text transform="translate(85.7 134.0) rotate(300)" dy=".35em">X</text><text transform="translate(134.0 85.7) rotate(330)" dy=".35em">XI</text></g>
+        <g class="aiguilles" id="aiguilles" fill="#f5f1e6"><path id="petite" fill-rule="evenodd" d="M198 216L198.400 137A10 10 0 1 1 201.600 137L202 216ZM200 121.500a6 6 0 1 0 .01 0ZM197 119L200 100L203 119Z"/><path id="grande" fill-rule="evenodd" d="M198.300 220L198.700 87A8 8 0 1 1 201.300 87L201.700 220ZM200 74.500a4.800 4.800 0 1 0 .01 0ZM197.800 72L200 48L202.200 72Z"/><circle cx="200" cy="200" r="7" fill="#d8b673"/></g>
+      </svg>
+    </section>
+  </main>
+
+  <footer data-fond="noir">
+    <div class="store" aria-hidden="true"><div class="toile"></div><div class="lambrequin"><span>Horlogerie</span><span>Ras</span><span>Bijouterie</span></div></div>
+    <div class="pied">
+      <p>62 rue Royale, 78000 Versailles</p>
+      <p><a href="tel:+33139501392">01 39 50 13 92</a></p>
+      <p><a href="mailto:bijouterieras@gmail.com">bijouterieras@gmail.com</a></p>
+      <p><a href="mentions-legales.html">Mentions légales</a></p>
+      <p class="credits">Site de démonstration, préparé sans commande de la boutique, dont l’accord n’a pas encore été demandé. La montre, les roues des avis et la chevalière sont des images de synthèse ; le nom gravé au cadran est un décor. L’établi et le velours sont des illustrations générées par ordinateur, pas l’atelier de M.&nbsp;Ras. Les pendules appartiennent au Rijksmuseum d’Amsterdam (images CC0).</p>
+    </div>
+  </footer>
+  <div class="barre" data-fond="nuit"><a class="bouton" href="tel:+33139501392">Appeler l’atelier</a><a class="bouton second" href="#venir">Venir</a></div>
+</body>
+</html>
