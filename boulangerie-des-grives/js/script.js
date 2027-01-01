@@ -42,44 +42,22 @@
     }
   });
 
-  // Suites d'images. shortcut: le format est choisi au chargement ; recharger après une rotation si un jour cela gêne
-  const format = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'tel' : 'ordi';
-  const suite = (nom, n) => {
-    const vues = [], toiles = new Set(), saute = i => nom !== 'mangue' && i % 2 && (i < 20 || i > 43 && i < n - 1), /* même règle que DESIGN/blender/vues.py : porte immobile, une vue sur deux suffit */ prend = i => { if (vues[i] || saute(i)) return; const v = vues[i] = new Image(); v.fetchPriority = 'low'; v.onload = () => toiles.forEach(f => f()); v.src = `vues/${nom}-${String(i).padStart(2, '0')}.webp`; };
-    return { nom, n, vues, toiles, pret: () => { let q = 0; for (let i = 0; i < n; i++) if (saute(i) || vues[i]?.complete) q++; return q / n; }, charge: (pas = 1) => { for (let i = 0; i < n; i += pas) prend(i); prend(n - 1); } };
+  // L'entrée et la sortie : la boutique dessinée en direct (js/entree.js). shortcut: le format est choisi au chargement ; recharger après une rotation si un jour cela gêne
+  const tel = matchMedia('(max-aspect-ratio: 1/1)').matches, vue = n => `vues/${n}${tel ? '-tel' : ''}.webp`;
+  const boutique = (section, moment, depart) => {
+    const c = $('canvas', section), etat = { q: depart }; let moteur;
+    const dessine = () => { if (!moteur?.pret) return; moteur.dessine(etat.q); section.classList.add('peint'); };
+    const taille = () => { const d = Math.min(devicePixelRatio, tel ? 2 : 1.5), l = Math.round(c.parentNode.clientWidth * d), h = Math.round(c.parentNode.clientHeight * d); if (l !== c.width || h !== c.height) { c.width = l; c.height = h; dessine(); } };
+    c.addEventListener('webglcontextlost', () => { section.classList.remove('peint'); moteur = null; });
+    return { etat, dessine, pret: () => moteur === null || moteur?.pret, charge() { if (moteur !== undefined) return; taille(); addEventListener('resize', taille); moteur = Entree(c, { facade: vue(moment), poteaux: `vues/${moment}-poteaux.webp`, interieur: vue('interieur') }, dessine, tel); } };
   };
-  // Entre deux vues, l'image suit la caméra : chaque vue est agrandie et déplacée pour que le plan visé (la porte, puis le comptoir) tombe au bon endroit, puis fondue dans la suivante
-  const camera = window.CAMERA[format], focale = format === 'tel' ? 32 / 36 * 1.690 / .780 : 27 / 36; // en largeurs d'image
-  const vise = (c, z, y) => { const [cx, cy, cz, a, sx, sy] = c, X = -cx, Y = y - cy, d = Y * Math.cos(a) - X * Math.sin(a), m = Math.max(1, format === 'tel' ? 1.690 / .780 : 1); return [focale * (X * Math.cos(a) + Y * Math.sin(a)) / d - sx * m, -focale * (z - cz) / d + sy * m]; };
-  const recale = (de, vers, y) => { const A1 = vise(de, 1.2, y), A2 = vise(de, 2.2, y), B1 = vise(vers, 1.2, y), B2 = vise(vers, 2.2, y), e = (B2[1] - B1[1]) / (A2[1] - A1[1]); return [e, B1[0] - e * A1[0], B1[1] - e * A1[1]]; };
-  const toile = (section, S, depart) => {
-    const c = $('canvas', section), x = c.getContext('2d'), etat = { i: depart }, suitCamera = S === Rue;
-    const la = k => S.vues[k]?.complete && S.vues[k].naturalWidth ? S.vues[k] : null;
-    const pose = (v, [e, dx, dy] = [1, 0, 0]) => { const k = Math.max(c.width / v.naturalWidth, c.height / v.naturalHeight), l = v.naturalWidth * k, h = v.naturalHeight * k; x.drawImage(v, c.width / 2 + dx * l - l * e / 2, c.height / 2 + dy * l - h * e / 2, l * e, h * e); };
-    let repos;
-    const dessine = arret => {
-      if (!c.width) return;
-      clearTimeout(repos); if (arret !== true) repos = setTimeout(dessine, 120, true); // à l'arrêt, une seule vue, celle d'avant : agrandie, elle couvre toujours l'écran
-      const k = Math.min(S.n - 2, Math.floor(etat.i)); let p = k, q = k + 1; // si une vue manque encore, la caméra permet de glisser entre ses voisines
-      if (suitCamera) { while (p > 0 && !la(p)) p--; while (q < S.n - 1 && !la(q)) q++; }
-      const a = la(p), b = la(q), part = (etat.i - p) / (q - p), f = arret === true ? +(part > .99) : gsap.utils.clamp(0, 1, (part - .3) / .4);
-      if (a && b) {
-        const ici = suitCamera && camera[k].map((v, j) => v + (camera[k + 1][j] - v) * (etat.i - k)), plan = suitCamera && camera[k + 1][1] < -1.4 ? .08 : 4.7;
-        if (f < .99) pose(a, ici ? recale(camera[p], ici, plan) : undefined); if (f > .01) { x.globalAlpha = f; pose(b, ici ? recale(camera[q], ici, plan) : undefined); x.globalAlpha = 1; }
-        return;
-      }
-      let v; for (let d = 0; d < S.n && !v; d++) v = la(Math.round(etat.i) - d) || la(Math.round(etat.i) + d); if (v) pose(v); // vues pas encore arrivées : la plus proche
-    };
-    const taille = () => { const d = Math.min(devicePixelRatio, 1.5), l = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (l !== c.width || h !== c.height) { c.width = l; c.height = h; } dessine(); };
-    S.toiles.add(dessine); addEventListener('resize', taille); taille(); return { etat, dessine };
-  };
-  const nRue = Number($('#rue').dataset.vues), Rue = suite('rue-' + format, nRue), Coupe = suite('mangue', 34);
-  const rue = $('#rue'), coupe = $('#coupe'), sortie = $('#sortie'), A = toile(rue, Rue, 0), B = toile(coupe, Coupe, 0), D = toile(sortie, Rue, 40);
-  // les vues de la rue partent au premier geste, pendant que le papier se soulève : une sur quatre d'abord
-  addEventListener('scroll', () => { Rue.charge(4); Rue.charge(); }, { once: true, passive: true });
+  const rue = $('#rue'), coupe = $('#coupe'), sortie = $('#sortie'), A = boutique(rue, 'facade', 0), D = boutique(sortie, $('#titre-sortie').textContent.includes('soirée') ? 'facade' : 'jour', 1); // le soir, le ciel bas ; la journée, le plein jour
+  if (document.readyState === 'complete') A.charge(); else addEventListener('load', () => A.charge());
+  ScrollTrigger.create({ trigger: sortie, start: 'top 300%', once: true, onEnter: D.charge });
   // les photos du comptoir partent hors écran : sans cela le navigateur les demanderait trop tard
   ScrollTrigger.create({ trigger: vitrine, start: 'top 250%', once: true, onEnter: () => $$('img', vitrine).forEach(i => { i.loading = 'eager'; }) });
-  ScrollTrigger.create({ trigger: vitrine, start: 'top top', once: true, onEnter: () => Coupe.charge() });
+  // puis toute la suite, dès que la vitrine s'ouvre : en défilant vite, la photo doit être là avant le texte (les rayons fermés attendent leur ouverture)
+  ScrollTrigger.create({ trigger: vitrine, start: 'top bottom', once: true, onEnter: () => $$('main img').forEach(i => { if (!i.closest('dialog')) i.loading = 'eager'; }) });
 
   const papier = $('#ouverture'), leve = () => papier.offsetHeight * .9;
   const lien = (section, start = 'top top') => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: section, start, end: 'bottom bottom', scrub: .35 } });
@@ -87,12 +65,12 @@
   const plante = (liste, st) => { gsap.set(liste, { scale: .85, rotation: -9 }); ScrollTrigger.create({ once: true, ...st, onEnter: () => gsap.to(liste, { opacity: 1, scale: 1, rotation: 0, duration: .55, ease: 'back.out(2.2)', stagger: .07 }) }); };
   const part = (section, q) => ({ trigger: section, start: () => { const d = section === rue ? leve() : 0; return `top+=${Math.round(d + (section.offsetHeight - innerHeight - d) * q)} top`; } });
 
-  // Le papier se soulève, les produits montent à des vitesses différentes
-  $$('.tas picture').forEach((p, i) => gsap.to(p, { y: () => -innerHeight * [.05, .1, .16, .24, .3, .38][i], ease: 'none', scrollTrigger: { trigger: papier, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }));
+  // Le papier se soulève ; les produits partent ensemble, celui de devant à peine plus vite
+  $$('.tas picture').forEach((p, i) => gsap.to(p, { y: () => -innerHeight * (.06 + .016 * i), ease: 'none', scrollTrigger: { trigger: papier, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }));
   $('#mot a').addEventListener('focus', () => { if (scrollY < leve() * .6) scrollTo({ top: leve() * .8, behavior: 'instant' }); });  // au clavier, le lien est sous le papier
-  lien(rue, () => `top+=${leve()} top`).to('#mot', { autoAlpha: 0, y: 24, duration: .05 }, .02).to('#rue .demo', { opacity: 0, duration: .1 }, .74)
-    .to(A.etat, { i: nRue - 1, duration: .86, ease: p => p + Math.sin(p * 6.2832) * .072, onUpdate: A.dessine }, 0) // plus lent au milieu : on voit la porte s'ouvrir
-    .to('.arrivee', { autoAlpha: 1, duration: .05 }, .84).fromTo('#bonjour', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .07 }, .87).to({}, { duration: .06 }, .94);
+  lien(rue, () => `top+=${leve()} top`).to('#mot', { autoAlpha: 0, y: 24, duration: .05 }, .02)
+    .to(A.etat, { q: 1, duration: .86, ease: p => p - Math.sin(p * 6.2832) * .05, onUpdate: A.dessine }, 0) // départ et arrêt adoucis
+    .to('.arrivee', { autoAlpha: 1, duration: .06 }, .8).fromTo('#bonjour', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .07 }, .87).to({}, { duration: .06 }, .94);
   plante($$('.arrivee .pique'), part(rue, .9));
   // Pousser la porte : le même trajet que le défilement, joué d'une traite. Le moindre geste rend la main
   const trajet = { y: 0 }; let marcheSeule;
@@ -103,8 +81,8 @@
   };
   const entre = async clavier => {
     const debut = rue.offsetTop + leve(), fin = rue.offsetTop + rue.offsetHeight - innerHeight, reste = (fin - scrollY) / (fin - debut); if (reste < .1 || marcheSeule) return;
-    Rue.charge(4); Rue.charge(); rue.classList.add('pousse');
-    for (let i = 0; i < 15 && Rue.pret() < .7; i++) await new Promise(ok => setTimeout(ok, 100)); // 1,5 s au plus, le temps que les vues arrivent
+    A.charge(); rue.classList.add('pousse');
+    for (let i = 0; i < 15 && !A.pret(); i++) await new Promise(ok => setTimeout(ok, 100)); // 1,5 s au plus, le temps que les photos arrivent
     if (rue.classList.contains('pousse')) avance(fin, 1.6 + 5 * Math.min(1, reste), () => clavier && $('#bonjour').focus({ preventScroll: true }));
   };
   $('#rue .ecran').addEventListener('click', e => { e.preventDefault(); entre(!e.detail); });
@@ -132,18 +110,26 @@
   });
 
   const [avant, apres] = $$('#titre-coupe span');
-  lien(coupe).to(B.etat, { i: 33, duration: .66, onUpdate: B.dessine }, .14).to(avant, { opacity: 0, y: -24, duration: .05 }, .36).fromTo(apres, { y: 24 }, { opacity: 1, y: 0, duration: .06 }, .42).fromTo('#signature>p', { y: 26 }, { opacity: 1, y: 0, duration: .05 }, .66).fromTo('#signature .losange', { scale: .85, rotation: 4 }, { opacity: 1, scale: 1, rotation: 0, duration: .06 }, .72).to({}, { duration: .1 }, .84);
-  // La carte : chaque produit glisse et tourne un peu sur son pan de couleur
-  $$('.produit').forEach((p, i) => gsap.fromTo(p, { y: 46, rotation: i % 2 ? 7 : -7 }, { y: -30, rotation: i % 2 ? -3 : 3, ease: 'none', scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: .35 } }));
+  // Le film se joue seul, à sa vitesse ; les mots suivent son image
+  const film = $('#coupe video'), mots = gsap.timeline({ paused: true }).to(avant, { opacity: 0, y: -24, duration: .3 }).fromTo(apres, { y: 24 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, .2).fromTo('#signature>p', { y: 26 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, 1.1).fromTo('#signature .losange', { scale: .85, rotation: 4 }, { opacity: 1, scale: 1, rotation: 0, duration: .5, ease: 'back.out(1.6)' }, 1.4);
+  const joue = () => { mots.pause(0); film.currentTime = 0; film.play().then(() => coupe.classList.add('joue'), () => { coupe.classList.remove('joue'); mots.progress(1); }); }; // lecture refusée (économie d'énergie) : l'image finale et ses mots
+  film.addEventListener('timeupdate', () => { if (film.currentTime > 1.7 && !film.paused) mots.play(); }); film.addEventListener('ended', () => mots.play());
+  ScrollTrigger.create({ trigger: coupe, start: 'top 250%', once: true, onEnter: () => { film.poster = vue('mangue-debut'); film.src = `films/mangue${tel ? '-tel' : ''}.mp4`; film.preload = 'auto'; coupe.classList.add('joue'); } }); // le fruit entier dès l'arrivée, jamais le gâteau déjà coupé
+  ScrollTrigger.create({ trigger: coupe, start: 'top 30%', end: 'bottom 30%', onEnter: joue, onEnterBack: joue, onLeave: () => film.pause(), onLeaveBack: () => film.pause() });
   // Les lettres se posent comme une étiquette sur la vitre, une seule fois
   $$('.lot h2, .lot h3, #titre-creations, .trompe h3, .flan h4, #venir h2').forEach(h => { gsap.set(h, { opacity: 0, y: 34, rotation: -2.5, transformOrigin: '0 100%' }); ScrollTrigger.create({ trigger: h, start: 'top 90%', once: true, onEnter: () => gsap.to(h, { opacity: 1, y: 0, rotation: 0, duration: .55, ease: 'back.out(1.6)' }) }); });
   // Les créations : le nom se cale contre la photo, qui avance un peu dans son cadre
-  $$('.couche').forEach((c, i) => { const lit = { trigger: c, start: 'top bottom', end: 'top 45%', scrub: .35 }; gsap.fromTo($('img', c), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: .35 } }); gsap.fromTo($('h3', c), { x: () => innerWidth * (i % 2 ? .1 : -.1) }, { x: 0, ease: 'power1.out', scrollTrigger: lit }); gsap.fromTo($('ul', c), { x: () => innerWidth * (i % 2 ? -.06 : .06), opacity: 0 }, { x: 0, opacity: 1, ease: 'power1.out', scrollTrigger: { ...lit, end: 'top 60%' } }); });
-  // Le brunch : le mot se lève derrière la table, comme un soleil
+  $$('.couche').forEach((c, i) => { const lit = { trigger: c, start: 'top bottom', end: 'top 35%', scrub: .35 }; gsap.fromTo($('img', c), { scale: 1.07 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: .35 } }); gsap.fromTo($('h3', c), { x: () => innerWidth * (i % 2 ? .1 : -.1) }, { x: 0, ease: 'power1.out', scrollTrigger: lit }); gsap.fromTo($('ul', c), { x: () => innerWidth * (i % 2 ? -.06 : .06), opacity: 0 }, { x: 0, opacity: 1, ease: 'power1.out', scrollTrigger: { ...lit, end: 'top 45%' } }); });
+  // Les films de produits : chargés et joués seulement quand on les voit, l'image fixe reste dessous
+  const cine = new IntersectionObserver(L => L.forEach(({ target: v, isIntersecting }) => { if (!isIntersecting) return v.pause(); if (!v.src) { v.src = `films/${v.dataset.film}${tel ? '-tel' : ''}.mp4`; v.addEventListener('playing', () => v.classList.add('joue'), { once: true }); } v.play().catch(() => {}); }), { threshold: .15 });
+  $$('video[data-film]').forEach(v => cine.observe(v));
+  // Dans un rayon ouvert, chaque produit se pose quand il arrive à l'écran
+  const pose = new IntersectionObserver(L => L.forEach(e => e.isIntersecting && e.target.classList.add('vu')), { threshold: .12 }); $$('.plateau figure').forEach(f => pose.observe(f));
+  // Le brunch : le mot grandit depuis son pied et la table glisse dessous ; à aucun moment l'un ne touche l'autre
   const matin = { trigger: '#brunch', start: 'top 80%', end: 'top 5%', scrub: .35 };
-  gsap.fromTo('#titre-brunch span', { y: () => innerHeight * .13 }, { y: 0, ease: 'power1.out', scrollTrigger: matin }); gsap.fromTo('.table', { y: () => innerHeight * .1, rotation: -4 }, { y: 0, rotation: 0, ease: 'power1.out', scrollTrigger: { ...matin } });
-  // On ressort : la même rue, à l'envers
-  lien(sortie).to(D.etat, { i: 0, duration: .8, onUpdate: D.dessine }, 0).fromTo('#titre-sortie', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .12 }, .3).to({}, { duration: .2 });
+  gsap.fromTo('#titre-brunch span', { scale: .88, transformOrigin: '50% 100%' }, { scale: 1, ease: 'power1.out', scrollTrigger: matin }); gsap.fromTo('.table', { y: () => innerHeight * .12 }, { y: 0, ease: 'power1.out', scrollTrigger: { ...matin } });
+  // On ressort : le même trajet à l'envers, en plein jour
+  lien(sortie).to(D.etat, { q: 0, duration: .8, ease: p => p - Math.sin(p * 6.2832) * .05, onUpdate: D.dessine }, 0).fromTo('#titre-sortie', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .12 }, .3).to({}, { duration: .2 });
 
   // Rotation : on retrouve la même section, au même avancement
   const lieux = $$('main > section'), course = s => Math.max(1, s.matches('.scene,#vitrine') ? s.offsetHeight - innerHeight : s.offsetHeight); let large = innerWidth, place;
@@ -152,6 +138,6 @@
 
   const tete = $('header');
   ScrollTrigger.create({ trigger: rue, start: () => `top+=${leve() * .45} top`, end: () => `top+=${leve() + (rue.offsetHeight - innerHeight - leve()) * .93} top`, toggleClass: { targets: tete, className: 'dehors' } }); // devant la boutique, rien d'autre que la boutique
-  [['#ouverture', 'ouvre', 60], ['#vitrine', 'plein', 60], ['#coupe', 'plein', 60], ['#creations', 'plein', 60], ['#brunch', 'plein', 60], ['#carte', 'plein', 60], ['#venir', 'plein', 320]].forEach(([t, c, a]) => ScrollTrigger.create({ trigger: t, start: `top ${a}px`, end: t === '#venir' ? () => ScrollTrigger.maxScroll(window) + 10 : `bottom ${t === '#brunch' ? 0 : a}px`, toggleClass: { targets: tete, className: c } }));
+  tete.classList.remove('accueil'); ScrollTrigger.create({ trigger: papier, start: 'top 60px', end: 'bottom 60px', toggleClass: { targets: tete, className: 'accueil' } }); // partout ailleurs, l'en-tête garde son fond sombre
   document.fonts.ready.then(() => { ScrollTrigger.sort(); ScrollTrigger.refresh(); if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); });
 })();
