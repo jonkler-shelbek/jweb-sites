@@ -14,7 +14,7 @@
     const [mois, date, annee, h, m] = new Date().toLocaleString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Paris' }).split(/\D+/).map(Number), heure = h + m / 60;
     const jour = new Date(Date.UTC(annee, mois - 1, date)), demain = new Date(+jour + 864e5), special = particulier(jour), n = String(jour.getUTCDay());
     let ferme; $$('[data-jours]').forEach(e => { const oui = e.dataset.jours.split(' ').includes(n); e.classList.toggle('jour', oui && !special); if (oui) ferme = Number(e.dataset.ferme); });
-    dit('#etat', special ? 'Horaires du jour à\u00a0confirmer' : heure < 7 ? 'Ouvre à 7\u00a0h' : heure < ferme ? `Ouvert jusqu’à ${ferme}\u00a0h` : particulier(demain) ? 'Fermé, horaires de demain à\u00a0confirmer' : 'Fermé, ouvre demain à 7\u00a0h');
+    dit('#etat', special ? 'Horaires de fête, appelez avant de\u00a0venir' : heure < 7 ? 'Ouvre à 7\u00a0h' : heure < ferme ? `Ouvert jusqu’à ${ferme}\u00a0h` : particulier(demain) ? 'Fermé, horaires de fête\u00a0demain' : 'Fermé, ouvre demain à 7\u00a0h');
     dit('#titre-sortie', heure >= 18 || heure < 4 ? 'Bonne soirée\u00a0!' : 'Bonne journée\u00a0!');
   };
   horloge(); setInterval(horloge, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) horloge(); });
@@ -27,8 +27,8 @@
   $$('.lot:has([data-rayon])').forEach(l => l.addEventListener('click', e => { if (!e.target.closest('a,button') && !getSelection().toString()) $('[data-rayon]', l).click(); }));
 
   if (!anime) return;
-  const vitrine = $('#vitrine'), piste = $('.piste');
-  piste.removeAttribute('tabindex'); // seulement utile quand la vitrine se fait défiler à la main
+  const vitrine = $('#vitrine'), piste = $('.piste'), tactile = racine.classList.contains('tactile'), glisse = racine.classList.contains('glisse');
+  if (!glisse) piste.removeAttribute('tabindex'); // seulement utile quand la vitrine se fait défiler à la main
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -54,10 +54,9 @@
   const rue = $('#rue'), coupe = $('#coupe'), sortie = $('#sortie'), A = boutique(rue, 'facade', 0), D = boutique(sortie, $('#titre-sortie').textContent.includes('soirée') ? 'facade' : 'jour', 1); // le soir, le ciel bas ; la journée, le plein jour
   if (document.readyState === 'complete') A.charge(); else addEventListener('load', () => A.charge());
   ScrollTrigger.create({ trigger: sortie, start: 'top 300%', once: true, onEnter: D.charge });
-  // les photos du comptoir partent hors écran : sans cela le navigateur les demanderait trop tard
-  ScrollTrigger.create({ trigger: vitrine, start: 'top 250%', once: true, onEnter: () => $$('img', vitrine).forEach(i => { i.loading = 'eager'; }) });
-  // puis toute la suite, dès que la vitrine s'ouvre : en défilant vite, la photo doit être là avant le texte (les rayons fermés attendent leur ouverture)
-  ScrollTrigger.create({ trigger: vitrine, start: 'top bottom', once: true, onEnter: () => $$('main img').forEach(i => { if (!i.closest('dialog')) i.loading = 'eager'; }) });
+  // Chaque partie charge et prépare ses photos deux écrans et demi à l'avance : ni photo en retard, ni tout d'un coup pendant qu'on défile
+  const avance2 = new IntersectionObserver(L => L.forEach(e => { if (!e.isIntersecting) return; avance2.unobserve(e.target); $$('img', e.target).forEach(i => { i.loading = 'eager'; i.decode().catch(() => {}); }); }), { rootMargin: '250% 0px' });
+  $$('#vitrine,.couche,.trompe,.lot,#brunch,#sortie').forEach(e => avance2.observe(e));
 
   const papier = $('#ouverture'), leve = () => papier.offsetHeight * .9;
   const lien = (section, start = 'top top') => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: section, start, end: 'bottom bottom', scrub: .35 } });
@@ -89,37 +88,50 @@
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, rendLaMain, { passive: true }));
 
   // La vitrine : le défilement fait longer le comptoir. Les photos restent en retrait derrière la vitre, les noms sont peints dessus
-  const reflet = Object.assign(document.createElement('div'), { className: 'reflet' }); $('.scene-vitrine').append(reflet);
-  const dist = () => piste.offsetWidth - innerWidth, regle = () => { vitrine.style.height = innerHeight + dist() * (innerWidth > innerHeight ? .55 : .85) + 'px'; };
-  regle(); ScrollTrigger.addEventListener('refreshInit', regle);
-  // Au clavier, un rayon hors de l'écran s'amène tout seul
-  piste.addEventListener('focusin', e => { const r = e.target.getBoundingClientRect(); if (r.left >= 0 && r.right <= innerWidth) return; const x = r.left - piste.getBoundingClientRect().left - (innerWidth - r.width) / 2; scrollTo({ top: vitrine.offsetTop + gsap.utils.clamp(0, 1, x / dist()) * (vitrine.offsetHeight - innerHeight), behavior: 'instant' }); });
-  const cours = { trigger: vitrine, start: 'top top', end: 'bottom bottom', scrub: .35, invalidateOnRefresh: true };
-  const penche = gsap.quickTo('#vitrine .pique span', 'rotation', { duration: .5, ease: 'power3' });
-  const marche = gsap.to(piste, { x: () => -dist(), ease: 'none', scrollTrigger: { ...cours, onUpdate: s => penche(gsap.utils.clamp(-7, 7, s.getVelocity() / -400)) } });
-  ScrollTrigger.addEventListener('scrollEnd', () => penche(0));
-  gsap.fromTo(reflet, { x: () => innerWidth }, { x: () => -innerWidth * .5, ease: 'none', scrollTrigger: { ...cours } });
-  const passe = t => ({ containerAnimation: marche, trigger: t, start: 'left right', end: 'right left', scrub: true });
-  $$('.rayon').forEach(r => {
-    $$('.photo', r).forEach(p => {
-      gsap.fromTo($('.fond', p), { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: passe(p) });
-      if ($('.pique', p)) plante($$('.pique', p), { containerAnimation: marche, trigger: p, start: 'left 62%' });
+  const dist = () => piste.offsetWidth - innerWidth, arrive = new IntersectionObserver(L => L.forEach(e => e.isIntersecting && e.target.classList.add('vu')), { threshold: .35 });
+  if (tactile) $$('.rayon .photo,.couche').forEach(e => arrive.observe(e));
+  if (!glisse) {
+    const regle = () => { vitrine.style.height = innerHeight + dist() * (innerWidth > innerHeight ? .55 : .85) + 'px'; };
+    regle(); ScrollTrigger.addEventListener('refreshInit', regle);
+    // Au clavier, un rayon hors de l'écran s'amène tout seul
+    piste.addEventListener('focusin', e => { const r = e.target.getBoundingClientRect(); if (r.left >= 0 && r.right <= innerWidth) return; const x = r.left - piste.getBoundingClientRect().left - (innerWidth - r.width) / 2; scrollTo({ top: vitrine.offsetTop + gsap.utils.clamp(0, 1, x / dist()) * (vitrine.offsetHeight - innerHeight), behavior: 'instant' }); });
+  }
+  if (!tactile) {
+    const reflet = Object.assign(document.createElement('div'), { className: 'reflet' }); $('.scene-vitrine').append(reflet);
+    const cours = { trigger: vitrine, start: 'top top', end: 'bottom bottom', scrub: .35, invalidateOnRefresh: true };
+    const penche = gsap.quickTo('#vitrine .pique span', 'rotation', { duration: .5, ease: 'power3' });
+    const marche = gsap.to(piste, { x: () => -dist(), ease: 'none', scrollTrigger: { ...cours, onUpdate: s => penche(gsap.utils.clamp(-7, 7, s.getVelocity() / -400)) } });
+    ScrollTrigger.addEventListener('scrollEnd', () => penche(0));
+    gsap.fromTo(reflet, { x: () => innerWidth }, { x: () => -innerWidth * .5, ease: 'none', scrollTrigger: { ...cours } });
+    const passe = t => ({ containerAnimation: marche, trigger: t, start: 'left right', end: 'right left', scrub: true });
+    $$('.rayon').forEach(r => {
+      $$('.photo', r).forEach(p => {
+        gsap.fromTo($('.fond', p), { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: passe(p) });
+        if ($('.pique', p)) plante($$('.pique', p), { containerAnimation: marche, trigger: p, start: 'left 62%' });
+      });
+      $$('.colonne', r).forEach(c => gsap.fromTo($('.photo', c), { clipPath: 'inset(0% 0% 34% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { containerAnimation: marche, trigger: c, start: 'left 96%', end: 'left 45%', scrub: true } }));  // la photo se découvre comme un plateau qu'on tire
+      gsap.fromTo($('h3', r), { x: () => innerWidth * .1 }, { x: () => -innerWidth * .06, ease: 'none', scrollTrigger: passe(r) });
     });
-    $$('.colonne', r).forEach(c => gsap.fromTo($('.photo', c), { clipPath: 'inset(0% 0% 34% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { containerAnimation: marche, trigger: c, start: 'left 96%', end: 'left 45%', scrub: true } }));  // la photo se découvre comme un plateau qu'on tire
-    gsap.fromTo($('h3', r), { x: () => innerWidth * .1 }, { x: () => -innerWidth * .06, ease: 'none', scrollTrigger: passe(r) });
-  });
+  }
 
-  const [avant, apres] = $$('#titre-coupe span');
-  // Le film se joue seul, à sa vitesse ; les mots suivent son image
-  const film = $('#coupe video'), mots = gsap.timeline({ paused: true }).to(avant, { opacity: 0, y: -24, duration: .3 }).fromTo(apres, { y: 24 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, .2).fromTo('#signature>p', { y: 26 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, 1.1).fromTo('#signature .losange', { scale: .85, rotation: 4 }, { opacity: 1, scale: 1, rotation: 0, duration: .5, ease: 'back.out(1.6)' }, 1.4);
-  const joue = () => { mots.pause(0); film.currentTime = 0; film.play().then(() => coupe.classList.add('joue'), () => { coupe.classList.remove('joue'); mots.progress(1); }); }; // lecture refusée (économie d'énergie) : l'image finale et ses mots
-  film.addEventListener('timeupdate', () => { if (film.currentTime > 1.7 && !film.paused) mots.play(); }); film.addEventListener('ended', () => mots.play());
-  ScrollTrigger.create({ trigger: coupe, start: 'top 250%', once: true, onEnter: () => { film.poster = vue('mangue-debut'); film.src = `films/mangue${tel ? '-tel' : ''}.mp4`; film.preload = 'auto'; coupe.classList.add('joue'); } }); // le fruit entier dès l'arrivée, jamais le gâteau déjà coupé
-  ScrollTrigger.create({ trigger: coupe, start: 'top 30%', end: 'bottom 30%', onEnter: joue, onEnterBack: joue, onLeave: () => film.pause(), onLeaveBack: () => film.pause() });
+  // La mangue : le film se joue une fois, puis le fruit entier revient avec « Rejouer ». Lecture refusée : le fruit reste, le bouton aussi
+  const [avant, apres] = $$('#titre-coupe span'), film = $('#coupe video'), rejoue = $('#rejouer');
+  const mots = gsap.timeline({ paused: true }).to(avant, { opacity: 0, y: -24, duration: .3 }).fromTo(apres, { y: 24 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, .2);
+  const signe = gsap.timeline({ paused: true }).fromTo('#signature>p', { y: 26 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }).fromTo('#signature .losange', { scale: .85, rotation: 4 }, { opacity: 1, scale: 1, rotation: 0, duration: .5, ease: 'back.out(1.6)' }, .3);
+  let fini = false, retour;
+  const montre = () => { rejoue.hidden = false; signe.play(); };
+  const joue = () => film.play().catch(e => { if (e.name !== 'AbortError') { fini = true; montre(); } });
+  film.addEventListener('playing', () => coupe.classList.add('joue'));
+  film.addEventListener('timeupdate', () => { if (film.paused) return; if (film.currentTime > 2.1) mots.play(); if (film.currentTime > 3.2) signe.play(); });
+  film.addEventListener('ended', () => { fini = true; retour = setTimeout(() => { coupe.classList.remove('joue'); mots.reverse(); montre(); }, 1400); });
+  rejoue.addEventListener('click', () => { clearTimeout(retour); mots.pause(0); film.currentTime = 0; joue(); });
+  ScrollTrigger.create({ trigger: coupe, start: 'top 250%', once: true, onEnter: () => { $$('picture>*', coupe).forEach(e => { e[e.srcset ? 'srcset' : 'src'] = vue('mangue-debut'); }); film.src = `films/mangue${tel ? '-tel' : ''}.mp4`; film.preload = 'auto'; } });
+  const entreCoupe = () => { if (!fini) joue(); };
+  ScrollTrigger.create({ trigger: coupe, start: 'top 12%', end: 'bottom 40%', onEnter: entreCoupe, onEnterBack: entreCoupe, onLeave: () => film.pause(), onLeaveBack: () => film.pause() });
   // Les lettres se posent comme une étiquette sur la vitre, une seule fois
   $$('.lot h2, .lot h3, #titre-creations, .trompe h3, .flan h4, #venir h2').forEach(h => { gsap.set(h, { opacity: 0, y: 34, rotation: -2.5, transformOrigin: '0 100%' }); ScrollTrigger.create({ trigger: h, start: 'top 90%', once: true, onEnter: () => gsap.to(h, { opacity: 1, y: 0, rotation: 0, duration: .55, ease: 'back.out(1.6)' }) }); });
-  // Les créations : le nom se cale contre la photo, qui avance un peu dans son cadre
-  $$('.couche').forEach((c, i) => { const lit = { trigger: c, start: 'top bottom', end: 'top 35%', scrub: .35 }; gsap.fromTo($('img', c), { scale: 1.07 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: .35 } }); gsap.fromTo($('h3', c), { x: () => innerWidth * (i % 2 ? .1 : -.1) }, { x: 0, ease: 'power1.out', scrollTrigger: lit }); gsap.fromTo($('ul', c), { x: () => innerWidth * (i % 2 ? -.06 : .06), opacity: 0 }, { x: 0, opacity: 1, ease: 'power1.out', scrollTrigger: { ...lit, end: 'top 45%' } }); });
+  // Les créations : le nom se cale contre la photo, qui avance un peu dans son cadre (au doigt, une seule arrivée, en CSS)
+  if (!tactile) $$('.couche').forEach((c, i) => { const lit = { trigger: c, start: 'top bottom', end: 'top 35%', scrub: .35 }; gsap.fromTo($('img', c), { scale: 1.07 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: .35 } }); gsap.fromTo($('h3', c), { x: () => innerWidth * (i % 2 ? .1 : -.1) }, { x: 0, ease: 'power1.out', scrollTrigger: lit }); gsap.fromTo($('ul', c), { x: () => innerWidth * (i % 2 ? -.06 : .06), opacity: 0 }, { x: 0, opacity: 1, ease: 'power1.out', scrollTrigger: { ...lit, end: 'top 45%' } }); });
   // Les films de produits : chargés et joués seulement quand on les voit, l'image fixe reste dessous
   const cine = new IntersectionObserver(L => L.forEach(({ target: v, isIntersecting }) => { if (!isIntersecting) return v.pause(); if (!v.src) { v.src = `films/${v.dataset.film}${tel ? '-tel' : ''}.mp4`; v.addEventListener('playing', () => v.classList.add('joue'), { once: true }); } v.play().catch(() => {}); }), { threshold: .15 });
   $$('video[data-film]').forEach(v => cine.observe(v));
@@ -127,7 +139,7 @@
   const pose = new IntersectionObserver(L => L.forEach(e => e.isIntersecting && e.target.classList.add('vu')), { threshold: .12 }); $$('.plateau figure').forEach(f => pose.observe(f));
   // Le brunch : le mot grandit depuis son pied et la table glisse dessous ; à aucun moment l'un ne touche l'autre
   const matin = { trigger: '#brunch', start: 'top 80%', end: 'top 5%', scrub: .35 };
-  gsap.fromTo('#titre-brunch span', { scale: .88, transformOrigin: '50% 100%' }, { scale: 1, ease: 'power1.out', scrollTrigger: matin }); gsap.fromTo('.table', { y: () => innerHeight * .12 }, { y: 0, ease: 'power1.out', scrollTrigger: { ...matin } });
+  if (!tactile) { gsap.fromTo('#titre-brunch span', { scale: .88, transformOrigin: '50% 100%' }, { scale: 1, ease: 'power1.out', scrollTrigger: matin }); gsap.fromTo('.table', { y: () => innerHeight * .12 }, { y: 0, ease: 'power1.out', scrollTrigger: { ...matin } }); }
   // On ressort : le même trajet à l'envers, en plein jour
   lien(sortie).to(D.etat, { q: 0, duration: .8, ease: p => p - Math.sin(p * 6.2832) * .05, onUpdate: D.dessine }, 0).fromTo('#titre-sortie', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .12 }, .3).to({}, { duration: .2 });
 
