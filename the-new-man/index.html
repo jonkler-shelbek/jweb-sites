@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- noindex : à retirer uniquement lors de la publication autorisée -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>The New Man, barbier à Sartrouville : coupe, barbe et locks</title>
+  <meta name="description" content="Coupe, barbe et locks au 58 rue Gabriel Péri à Sartrouville. Réservez chez The New Man sur Planity. Site de démonstration.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="images/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/titre.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/texte.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/avant.js"></script>
+</head>
+<body>
+  <a class="saut" href="#choix">Aller aux coupes et aux prix</a>
+  <header class="entete">
+    <img src="images/by-yamscut.svg" alt="By Yam’s Cut" width="1110" height="396">
+    <p class="demo">Démonstration</p>
+  </header>
+  <main>
+    <section class="siege" id="accueil" aria-labelledby="titre">
+      <div class="plateau">
+        <picture class="fixe">
+          <source media="(max-aspect-ratio: 1/1)" srcset="images/tondu-haut.webp" width="1512" height="1728">
+          <img src="images/tondu-large.webp" width="2400" height="1500" alt="Le logo The New Man et son enseigne de barbier, tondus et colorés en blanc et orange dans des cheveux noirs." fetchpriority="high">
+        </picture>
+        <canvas class="cheveux" aria-hidden="true"></canvas>
+        <div class="meches" aria-hidden="true"></div>
+        <img class="tondeuse" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" data-src="images/tondeuse.webp" alt="" width="1530" height="1734" aria-hidden="true">
+        <div class="ombre" aria-hidden="true"></div>
+        <div class="titre">
+          <h1 id="titre"><span>Coupe,</span> <span>barbe,</span> <span>locks</span> <small>à&nbsp;Sartrouville</small></h1>
+          <div class="agir">
+            <p>Barbier, 58&nbsp;rue Gabriel&nbsp;Péri. Coupe simple dès&nbsp;15&nbsp;€. <span>4,8&nbsp;sur&nbsp;214&nbsp;avis&nbsp;Google</span></p>
+            <a class="bloc" href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer"><span>Réserver</span></a>
+            <button class="lien mienne" type="button" hidden>Ma&nbsp;coupe</button>
+          </div>
+        </div>
+        <div class="repousse" id="suite">
+          <p class="jours"><b><span class="mm">7</span>&nbsp;mm</b> <span class="quand">après <span class="j">21</span>&nbsp;jours</span></p>
+          <h2>Trois semaines après, il&nbsp;est temps de&nbsp;revenir.</h2>
+        </div>
+      </div>
+    </section>
+
+    <nav class="barre" aria-label="Menu">
+      <a class="marque" href="#accueil"><img src="images/logo-the-new-man.svg" alt="The New Man, retour en haut" width="2285" height="604"></a>
+      <a href="#choix">Coupes</a>
+      <a href="#locks">Locks</a>
+      <a href="#soins">Soins</a>
+      <a class="large" href="#avis">Avis</a>
+      <a href="#venir">Venir</a>
+      <button class="mienne" type="button" hidden>Ma&nbsp;coupe</button>
+      <a class="reserver" href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer">Réserver</a>
+    </nav>
+
+    <div class="coupure peigne" aria-hidden="true"><img src="images/coupure-peigne.webp" alt="" width="1800" height="430" loading="lazy"></div>
+
+    <section class="scene" id="coupes" aria-labelledby="t-coupes">
+      <span class="cible" id="choix" tabindex="-1"></span>
+      <div class="tenue">
+        <div class="decor"><img class="fond" src="images/fauteuil-coupes.webp" alt="" width="2560" height="1440" loading="lazy"><div class="tete"><img src="images/tete-taper.webp" alt="Homme de profil dans le fauteuil, coupe tout juste terminée." width="1280" height="1440" loading="lazy"><canvas width="1280" height="1440" aria-hidden="true"></canvas></div></div><div class="voile" aria-hidden="true"></div>
+        <div class="avant" aria-hidden="true"><p class="grand">Avant</p><p>Un an sans barbier. On&nbsp;s’en&nbsp;occupe.</p></div>
+        <div class="panneau">
+          <h2 id="t-coupes">Vos cheveux, votre&nbsp;coupe</h2>
+          <div class="dite" aria-live="polite"><p class="nom">Taper</p><p class="tarif"><b>dès 15 €</b> <span>30 min, 25 € avec barbe</span></p><p class="dit">La patte et la nuque fondues, rien de plus. Les côtés gardent leur longueur.</p></div>
+          <p class="sans">Le choix de la coupe demande JavaScript. Permanente dès&nbsp;40&nbsp;€, décoloration 40 à&nbsp;50&nbsp;€, design dès&nbsp;5&nbsp;€, les autres coupes dès&nbsp;15&nbsp;€.</p>
+          <div class="filtres">
+            <div class="matieres" role="group" aria-label="Vos cheveux"><button type="button" data-type="l" aria-pressed="false"><img src="images/matiere-lisses.webp" alt="" width="320" height="120" loading="lazy"><span>Lisses</span></button><button type="button" data-type="b" aria-pressed="true"><img src="images/matiere-boucles.webp" alt="" width="320" height="120" loading="lazy"><span>Bouclés</span></button><button type="button" data-type="c" aria-pressed="false"><img src="images/matiere-crepus.webp" alt="" width="320" height="120" loading="lazy"><span>Crépus</span></button></div>
+            <div class="longueurs" role="group" aria-label="Longueur"><button type="button" data-long="0" aria-pressed="true">Courts</button><button type="button" data-long="1" aria-pressed="false">Longs</button></div>
+          </div>
+          <div class="vignettes">
+            <button type="button" data-type="l" data-long="0" data-coupe="l-taper" data-nom="Taper" data-dit="La patte et la nuque fondues, le dessus coiffé en arrière." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-taper.webp" alt="" width="320" height="320" loading="lazy"><span>Taper</span></button>
+            <button type="button" data-type="l" data-long="0" data-coupe="l-rase" data-nom="Rasée" data-dit="La tondeuse partout, les côtés fondus à blanc, le contour net." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-rase.webp" alt="" width="320" height="320" loading="lazy"><span>Rasée</span></button>
+            <button type="button" data-type="l" data-long="0" data-coupe="l-crop" data-nom="French crop" data-dit="Une frange courte et droite, le dessus travaillé, les côtés fondus." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-crop.webp" alt="" width="320" height="320" loading="lazy"><span>French crop</span></button>
+            <button type="button" data-type="l" data-long="0" data-coupe="l-haut" data-nom="Dégradé haut" data-dit="Les côtés à blanc jusqu’au-dessus de la tempe, le dessus relevé." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-haut.webp" alt="" width="320" height="320" loading="lazy"><span>Dégradé haut</span></button>
+            <button type="button" data-type="l" data-long="0" data-coupe="l-cote" data-nom="Sur le côté" data-dit="Une raie tracée au rasoir, le dessus coiffé en arrière." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-cote.webp" alt="" width="320" height="320" loading="lazy"><span>Sur le côté</span></button>
+            <button type="button" data-type="l" data-long="0" data-coupe="l-permanente" data-nom="Permanente" data-dit="Des cheveux raides qui repartent avec des boucles." data-prix="dès 40 €" data-plus="1 h 30" aria-pressed="false" hidden><img src="images/mini-l-permanente.webp" alt="" width="320" height="320" loading="lazy"><span>Permanente</span></button>
+            <button type="button" data-type="l" data-long="1" data-coupe="l-rideau" data-nom="Rideau" data-dit="La raie au milieu, les mèches ouvertes de chaque côté du front." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-rideau.webp" alt="" width="320" height="320" loading="lazy"><span>Rideau</span></button>
+            <button type="button" data-type="l" data-long="1" data-coupe="l-mulet" data-nom="Mulet" data-dit="Court devant, tempes fondues, longueur gardée dans la nuque." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-mulet.webp" alt="" width="320" height="320" loading="lazy"><span>Mulet</span></button>
+            <button type="button" data-type="l" data-long="1" data-coupe="l-long" data-nom="Aux épaules" data-dit="Les pointes reprises aux ciseaux, rien de rasé." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-l-long.webp" alt="" width="320" height="320" loading="lazy"><span>Aux épaules</span></button>
+            <button type="button" data-type="b" data-long="0" data-coupe="taper" data-nom="Taper" data-dit="La patte et la nuque fondues, rien de plus. Les côtés gardent leur longueur." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="true"><img src="images/mini-taper.webp" alt="" width="320" height="320" loading="lazy"><span>Taper</span></button>
+            <button type="button" data-type="b" data-long="0" data-coupe="bas" data-nom="Dégradé bas" data-dit="Rasé à blanc juste autour de l’oreille, côtés courts et pleins au-dessus." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false"><img src="images/mini-bas.webp" alt="" width="320" height="320" loading="lazy"><span>Dégradé bas</span></button>
+            <button type="button" data-type="b" data-long="0" data-coupe="haut" data-nom="Dégradé haut" data-dit="Les côtés à blanc jusqu’au-dessus de la tempe, la matière en haut." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false"><img src="images/mini-haut.webp" alt="" width="320" height="320" loading="lazy"><span>Dégradé haut</span></button>
+            <button type="button" data-type="b" data-long="0" data-coupe="cote" data-nom="Sur le côté" data-dit="Une raie tracée au rasoir, les boucles gardées au-dessus." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false"><img src="images/mini-cote.webp" alt="" width="320" height="320" loading="lazy"><span>Sur le côté</span></button>
+            <button type="button" data-type="b" data-long="0" data-coupe="platine" data-nom="Décoloration" data-dit="Le dessus passe au blond platine, les côtés restent noirs." data-prix="40 à 50 €" data-plus="" aria-pressed="false"><img src="images/mini-platine.webp" alt="" width="320" height="320" loading="lazy"><span>Décoloration</span></button>
+            <button type="button" data-type="b" data-long="0" data-coupe="motif" data-nom="Design" data-dit="Des lignes tracées au rasoir dans les côtés." data-prix="dès 5 €" data-plus="5 min, en plus de la coupe" aria-pressed="false"><img src="images/mini-motif.webp" alt="" width="320" height="320" loading="lazy"><span>Design</span></button>
+            <button type="button" data-type="b" data-long="1" data-coupe="permanente" data-nom="Frange bouclée" data-dit="Les boucles tombent sur le front, les côtés restent nets." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-permanente.webp" alt="" width="320" height="320" loading="lazy"><span>Frange bouclée</span></button>
+            <button type="button" data-type="b" data-long="1" data-coupe="mulet" data-nom="Mulet" data-dit="Court devant, tempes fondues, longueur gardée dans la nuque." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-mulet.webp" alt="" width="320" height="320" loading="lazy"><span>Mulet</span></button>
+            <button type="button" data-type="b" data-long="1" data-coupe="b-long" data-nom="Boucles longues" data-dit="Dégradées aux ciseaux : du volume, sans la lourdeur." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-b-long.webp" alt="" width="320" height="320" loading="lazy"><span>Boucles longues</span></button>
+            <button type="button" data-type="c" data-long="0" data-coupe="c-taper" data-nom="Taper" data-dit="La patte et la nuque fondues, les boucles gardées partout ailleurs." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-c-taper.webp" alt="" width="320" height="320" loading="lazy"><span>Taper</span></button>
+            <button type="button" data-type="c" data-long="0" data-coupe="c-waves" data-nom="Waves 360" data-dit="Très court, brossé jusqu’à dessiner des vagues." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-c-waves.webp" alt="" width="320" height="320" loading="lazy"><span>Waves 360</span></button>
+            <button type="button" data-type="c" data-long="0" data-coupe="c-haut" data-nom="Dégradé haut" data-dit="Les côtés à blanc jusqu’au-dessus de la tempe, la matière en haut." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-c-haut.webp" alt="" width="320" height="320" loading="lazy"><span>Dégradé haut</span></button>
+            <button type="button" data-type="c" data-long="0" data-coupe="c-hightop" data-nom="High top" data-dit="Le dessus taillé bien droit, les côtés fondus." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-c-hightop.webp" alt="" width="320" height="320" loading="lazy"><span>High top</span></button>
+            <button type="button" data-type="c" data-long="0" data-coupe="c-eponge" data-nom="Twists" data-dit="Le dessus torsadé à l’éponge, les tempes fondues." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-c-eponge.webp" alt="" width="320" height="320" loading="lazy"><span>Twists</span></button>
+            <button type="button" data-type="c" data-long="0" data-coupe="c-motif" data-nom="Design" data-dit="Un éclair tracé au rasoir dans les côtés." data-prix="dès 5 €" data-plus="5 min, en plus de la coupe" aria-pressed="false" hidden><img src="images/mini-c-motif.webp" alt="" width="320" height="320" loading="lazy"><span>Design</span></button>
+            <button type="button" data-type="c" data-long="1" data-coupe="c-afro" data-nom="Afro" data-dit="Une boule bien ronde, égalisée aux ciseaux, le contour net." data-prix="dès 15 €" data-plus="30 min, 25 € avec barbe" aria-pressed="false" hidden><img src="images/mini-c-afro.webp" alt="" width="320" height="320" loading="lazy"><span>Afro</span></button>
+            <button type="button" data-type="c" data-long="1" data-coupe="c-vanilles" data-nom="Vanilles" data-dit="Deux brins torsadés, de la racine à la pointe." data-prix="dès 50 €" data-plus="1 h 30" aria-pressed="false" hidden><img src="images/mini-c-vanilles.webp" alt="" width="320" height="320" loading="lazy"><span>Vanilles</span></button>
+            <button type="button" data-type="c" data-long="1" data-coupe="c-nattes" data-nom="Nattes collées" data-dit="Des raies droites, des tresses plaquées jusqu’à la nuque." data-prix="dès 30 €" data-plus="1 h" aria-pressed="false" hidden><img src="images/mini-c-nattes.webp" alt="" width="320" height="320" loading="lazy"><span>Nattes collées</span></button>
+          </div>
+          <p class="gestes"><a class="bloc" href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer"><span>Réserver</span></a><button class="lien garder" type="button"><span>Garder cette&nbsp;coupe</span> <small>à&nbsp;montrer au&nbsp;barbier</small></button></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="poteau" aria-hidden="true"><div><img src="images/poteau.webp" alt="" width="2400" height="384" loading="lazy"><span><i></i></span></div></div>
+
+    <section class="scene retournee" id="locks" aria-labelledby="t-locks">
+      <div class="tenue">
+        <div class="decor"><img class="fond" src="images/fauteuil.webp" alt="" width="2560" height="1440" loading="lazy"><div class="tete"><img src="images/tete-locks.webp" alt="Homme de profil, locks relevées en chignon, contours tracés au rasoir." width="1280" height="1440" loading="lazy"><canvas width="1280" height="1440" aria-hidden="true"></canvas></div></div><div class="voile" aria-hidden="true"></div>
+        <div class="panneau">
+          <h2 id="t-locks">Locks, nattes, vanilles</h2>
+          <div class="plats" role="group" aria-label="Les cinq coiffures">
+            <article class="plat" data-coupe="depart" data-nom="Départ de locks" data-dit="Au crochet en 5 h. Ou en twist, 3 h, dès 90 €."><img src="images/mini-depart.webp" alt="" width="320" height="320" loading="lazy"><h3 class="nom">Départ de locks</h3><p class="tarif"><b>dès 130 €</b> <span>5 h</span></p><p class="dit">Au crochet en 5 h. Ou en twist, 3 h, dès 90 €.</p></article>
+            <article class="plat" data-coupe="locks" data-nom="Entretien de locks" data-dit="Racines reprises une à une, contours refaits."><img src="images/mini-locks.webp" alt="" width="320" height="320" loading="lazy"><h3 class="nom">Entretien de locks</h3><p class="tarif"><b>dès 45 €</b> <span>1 h 30</span></p><p class="dit">Racines reprises une à une, contours refaits.</p></article>
+            <article class="plat" data-coupe="vanilles" data-nom="Vanilles" data-dit="Deux brins torsadés, de la racine à la pointe."><img src="images/mini-vanilles.webp" alt="" width="320" height="320" loading="lazy"><h3 class="nom">Vanilles</h3><p class="tarif"><b>dès 50 €</b> <span>1 h 30</span></p><p class="dit">Deux brins torsadés, de la racine à la pointe.</p></article>
+            <article class="plat" data-coupe="nattes" data-nom="Nattes collées" data-dit="Des raies droites, des tresses plaquées jusqu’à la nuque."><img src="images/mini-nattes.webp" alt="" width="320" height="320" loading="lazy"><h3 class="nom">Nattes collées</h3><p class="tarif"><b>dès 30 €</b> <span>1 h</span></p><p class="dit">Des raies droites, des tresses plaquées jusqu’à la nuque.</p></article>
+            <article class="plat" data-coupe="meches" data-nom="Mèches" data-dit="Les pointes éclaircies, la base laissée noire."><img src="images/mini-meches.webp" alt="" width="320" height="320" loading="lazy"><h3 class="nom">Mèches</h3><p class="tarif"><b>20 à 40 €</b> <span></span></p><p class="dit">Les pointes éclaircies, la base laissée noire.</p></article>
+          </div>
+          <div class="vignettes" hidden><button type="button"><img src="images/mini-depart.webp" alt="" width="320" height="320" loading="lazy"><span>Départ</span></button><button type="button"><img src="images/mini-locks.webp" alt="" width="320" height="320" loading="lazy"><span>Entretien</span></button><button type="button"><img src="images/mini-vanilles.webp" alt="" width="320" height="320" loading="lazy"><span>Vanilles</span></button><button type="button"><img src="images/mini-nattes.webp" alt="" width="320" height="320" loading="lazy"><span>Nattes</span></button><button type="button"><img src="images/mini-meches.webp" alt="" width="320" height="320" loading="lazy"><span>Mèches</span></button></div>
+          <p class="gestes"><a class="bloc" href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer"><span>Réserver</span></a><button class="lien garder" type="button"><span>Garder cette&nbsp;coiffure</span> <small>à&nbsp;montrer au&nbsp;barbier</small></button></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="coupure locks" aria-hidden="true"><img src="images/coupure-locks.webp" alt="" width="1600" height="476" loading="lazy"></div>
+
+    <section class="soins" id="soins" aria-labelledby="t-soins">
+      <h2 class="lu" id="t-soins">Soins et formules</h2>
+      <div class="rituel">
+        <div class="lames" role="group" aria-label="Les gestes de la formule">
+          <button type="button" class="lame" disabled data-geste="shampoing"><img src="images/geste-shampoing.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Shampoing</b><b class="ouvert" aria-hidden="true">Shampoing</b></button>
+          <button type="button" class="lame" disabled data-geste="soin"><img src="images/geste-soin.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Soin</b><b class="ouvert" aria-hidden="true">Soin</b></button>
+          <button type="button" class="lame" disabled data-geste="massage"><img src="images/geste-massage.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Massage crânien</b><b class="ouvert" aria-hidden="true">Massage crânien</b></button>
+          <button type="button" class="lame" disabled data-geste="coupe"><img src="images/geste-coupe.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Coupe</b><b class="ouvert" aria-hidden="true">Coupe</b></button>
+          <button type="button" class="lame" disabled data-geste="barbe"><img src="images/geste-barbe.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Barbe</b><b class="ouvert" aria-hidden="true">Barbe</b></button>
+          <button type="button" class="lame" disabled data-geste="serviette"><img src="images/geste-serviette.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Serviette chaude</b><b class="ouvert" aria-hidden="true">Serviette chaude</b></button>
+          <button type="button" class="lame" disabled data-geste="argile"><img src="images/geste-argile.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Argile verte</b><b class="ouvert" aria-hidden="true">Argile verte</b></button>
+          <button type="button" class="lame" disabled data-geste="visage"><img src="images/geste-visage.webp" alt="" width="1280" height="1110" loading="lazy"><i></i><b class="debout">Soin du visage</b><b class="ouvert" aria-hidden="true">Soin du visage</b></button>
+        </div>
+        <div class="formules" role="group" aria-label="Choisir une formule"><button type="button" class="formule" disabled data-gestes="shampoing soin massage coupe barbe visage" aria-pressed="true"><span class="titre-f">La The New Man</span><b>50 €</b><small><i>1 h</i> Le rituel complet, de la tête au visage.</small></button><button type="button" class="formule" disabled data-gestes="shampoing massage coupe" aria-pressed="false"><span class="titre-f">Coupe premium</span><b>20 €</b><small><i>45 min</i> La coupe, avec shampoing et massage crânien.</small></button><button type="button" class="formule" disabled data-gestes="coupe barbe serviette" aria-pressed="false"><span class="titre-f">Coupe + barbe</span><b>25 €</b><small><i>40 min</i> Serviette chaude et brushing compris.</small></button><button type="button" class="formule" disabled data-gestes="argile visage" aria-pressed="false"><span class="titre-f">Argile verte ou black mask</span><b>10 €</b><small><i>15 min</i> Le masque au choix, posé au pinceau.</small></button><a class="bloc noir" href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer"><span>Réserver</span></a></div>
+      </div>
+    </section>
+
+    <div class="coupure rasoir" aria-hidden="true"><img src="images/coupure-rasoir.webp" alt="" width="1800" height="417" loading="lazy"></div>
+
+    <section class="avis" id="avis" aria-labelledby="t-avis">
+      <div class="enseigne-note" aria-hidden="true"><img src="images/note-eteinte.webp" alt="" width="1920" height="1200" loading="lazy"><img class="allume n4" src="images/note-allumee.webp" alt="" width="1920" height="1200" loading="lazy"><img class="allume nv" src="images/note-allumee.webp" alt="" width="1920" height="1200" loading="lazy"><img class="allume n8" src="images/note-allumee.webp" alt="" width="1920" height="1200" loading="lazy"><img class="allume ne" src="images/note-allumee.webp" alt="" width="1920" height="1200" loading="lazy"></div>
+      <h2 id="t-avis"><span class="lu">4,8 sur 5&nbsp;: </span>214&nbsp;avis Google</h2>
+      <ul class="colles"><li><blockquote>«&nbsp;Enfin un vrai barber.&nbsp;»</blockquote><cite>Tarek Amrane</cite></li><li><blockquote>«&nbsp;C'est carré, retour sur sartrouville un coiffeur qui coupe clean&nbsp;»</blockquote><cite>Lukas Martins</cite></li><li><blockquote>«&nbsp;Très pro&nbsp;, au petit soins avec le client&nbsp;!&nbsp;»</blockquote><cite>Cedric Brudey</cite></li><li><blockquote>«&nbsp;Je recommande les yeux fermés&nbsp;!&nbsp;»</blockquote><cite>narcisse freddy wemba</cite></li><li><blockquote>«&nbsp;Quand tu rentres y'a tous le monde qui te salut&nbsp;»</blockquote><cite>Géraldine Cuchot</cite></li><li><blockquote>«&nbsp;il coupe parfaitement les cheveux afro&nbsp;»</blockquote><cite>Laetitia Aurore</cite></li><li><blockquote>«&nbsp;Top, ils assurent&nbsp;, propre&nbsp;, précis&nbsp;»</blockquote><cite>Romain lefebvre</cite></li><li><blockquote>«&nbsp;j’ai trouvé le salon ou je reviendrai&nbsp;»</blockquote><cite>Gabin</cite></li></ul>
+      <p class="source">Extraits d’avis Google, recopiés tels&nbsp;quels</p>
+    </section>
+
+    <div class="coupure ciseaux" aria-hidden="true"><img src="images/coupure-ciseaux.webp" alt="" width="1400" height="554" loading="lazy"></div>
+
+    <section class="venir" id="venir" aria-labelledby="t-venir">
+      <div class="rue"><img src="images/enseigne.webp" alt="L’enseigne The New Man en relief, blanche et orange, sur sa façade noire." width="2000" height="1000" loading="lazy"></div>
+      <div class="adresse">
+        <h2 id="t-venir" class="vient">58&nbsp;rue Gabriel&nbsp;Péri</h2>
+        <p class="ville">78500&nbsp;Sartrouville</p>
+        <p class="gestes"><a class="bloc noir" href="https://www.google.com/maps/dir/?api=1&amp;destination=58%20rue%20Gabriel%20P%C3%A9ri%2C%2078500%20Sartrouville" rel="noopener noreferrer"><span>Itinéraire</span></a><a class="bloc noir" href="tel:+33668169213"><span>06&nbsp;68&nbsp;16&nbsp;92&nbsp;13</span></a><a class="bloc clair" href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer"><span>Réserver</span></a></p>
+      </div>
+    </section>
+  </main>
+  <dialog class="fauteuil" aria-labelledby="t-fauteuil">
+    <figure class="photo"><div class="decor"><img class="fond" src="images/fauteuil-coupes.webp" alt="" width="2560" height="1440" loading="lazy"><div class="tete"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt=""></div></div></figure>
+    <div><p>Ma coupe</p><h2 id="t-fauteuil"></h2><p class="dit"></p><p class="quand"></p><p>Montrez cet écran à votre barbier, quel que soit le&nbsp;fauteuil.</p>
+      <form method="dialog" class="gestes"><button class="bloc noir"><span>Fermer</span></button><a class="bloc noir" href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer"><span>Réserver</span></a><button class="lien oublier">Oublier cette&nbsp;coupe</button></form></div>
+  </dialog>
+  <footer class="pied">
+    <img src="images/logo-the-new-man.svg" alt="The New Man" width="2285" height="604" loading="lazy">
+    <img class="signature" src="images/by-yamscut.svg" alt="By Yam’s Cut" width="1110" height="396" loading="lazy">
+    <p><a href="https://www.planity.com/the-new-man-78500-sartrouville" rel="noopener noreferrer">Toute la carte sur&nbsp;Planity</a></p>
+    <p>Démonstration, sans lien commercial avec le salon. <a href="mentions-legales.html">Mentions&nbsp;légales</a></p>
+  </footer>
+  <script src="js/gsap.min.js" defer></script>
+  <script src="js/ScrollTrigger.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/tetes.js" defer></script>
+  <script src="js/page.js" defer></script>
+</body>
+</html>
