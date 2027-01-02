@@ -49,11 +49,12 @@
     const dessine = () => { if (!moteur?.pret) return; moteur.dessine(etat.q); section.classList.add('peint'); };
     const taille = () => { const d = Math.min(devicePixelRatio, tel ? 2 : 1.5), l = Math.round(c.parentNode.clientWidth * d), h = Math.round(c.parentNode.clientHeight * d); if (l !== c.width || h !== c.height) { c.width = l; c.height = h; dessine(); } };
     c.addEventListener('webglcontextlost', () => { section.classList.remove('peint'); moteur = null; });
-    return { etat, dessine, pret: () => moteur === null || moteur?.pret, charge() { if (moteur !== undefined) return; taille(); addEventListener('resize', taille); moteur = Entree(c, { facade: vue(moment), poteaux: `vues/${moment}-poteaux.webp`, interieur: vue('interieur') }, dessine, tel); } };
+    return { etat, dessine, pret: () => moteur === null || moteur?.pret, prepare() { if (moteur !== undefined) return; taille(); addEventListener('resize', taille); moteur = Entree(c, { facade: vue(moment), poteaux: `vues/${moment}-poteaux.webp`, interieur: vue('interieur') }, dessine, tel); }, charge() { this.prepare(); moteur?.charge(); } };
   };
   const rue = $('#rue'), coupe = $('#coupe'), sortie = $('#sortie'), A = boutique(rue, 'facade', 0), D = boutique(sortie, $('#titre-sortie').textContent.includes('soirée') ? 'facade' : 'jour', 1); // le soir, le ciel bas ; la journée, le plein jour
-  if (document.readyState === 'complete') A.charge(); else addEventListener('load', () => A.charge());
-  ScrollTrigger.create({ trigger: sortie, start: 'top 300%', once: true, onEnter: D.charge });
+  const debut = () => { A.charge(); setTimeout(() => D.prepare(), 600); }; // préparée sous le papier d'ouverture : en cours de défilement, elle figeait l'écran
+  if (document.readyState === 'complete') debut(); else addEventListener('load', debut);
+  ScrollTrigger.create({ trigger: sortie, start: 'top 300%', once: true, onEnter: () => D.charge() });
   // Chaque partie charge et prépare ses photos deux écrans et demi à l'avance : ni photo en retard, ni tout d'un coup pendant qu'on défile
   const avance2 = new IntersectionObserver(L => L.forEach(e => { if (!e.isIntersecting) return; avance2.unobserve(e.target); $$('img', e.target).forEach(i => { i.loading = 'eager'; i.decode().catch(() => {}); }); }), { rootMargin: '250% 0px' });
   $$('#vitrine,.couche,.trompe,.lot,#brunch,#sortie').forEach(e => avance2.observe(e));
@@ -122,7 +123,7 @@
   const montre = () => { rejoue.hidden = false; signe.play(); };
   const joue = () => film.play().catch(e => { if (e.name !== 'AbortError') { fini = true; montre(); } });
   film.addEventListener('playing', () => coupe.classList.add('joue'));
-  film.addEventListener('timeupdate', () => { if (film.paused) return; if (film.currentTime > 2.1) mots.play(); if (film.currentTime > 3.2) signe.play(); });
+  film.addEventListener('timeupdate', () => { if (film.paused) return; if (film.currentTime > 2.45) mots.play(); if (film.currentTime > 4.2) signe.play(); });
   film.addEventListener('ended', () => { fini = true; retour = setTimeout(() => { coupe.classList.remove('joue'); mots.reverse(); montre(); }, 1400); });
   rejoue.addEventListener('click', () => { clearTimeout(retour); mots.pause(0); film.currentTime = 0; joue(); });
   ScrollTrigger.create({ trigger: coupe, start: 'top 250%', once: true, onEnter: () => { $$('picture>*', coupe).forEach(e => { e[e.srcset ? 'srcset' : 'src'] = vue('mangue-debut'); }); film.src = `films/mangue${tel ? '-tel' : ''}.mp4`; film.preload = 'auto'; } });

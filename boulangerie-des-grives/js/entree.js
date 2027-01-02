@@ -71,7 +71,8 @@ void main(){
   g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
   // Les photos partent vers la carte graphique une par une, avec une image d'écran entre chaque étape : envoyées d'un bloc, elles figeaient le téléphone un quart de seconde
   const fin = g.getExtension('EXT_texture_filter_anisotropic'), textures = {}, souffle = () => new Promise(r => requestAnimationFrame(() => setTimeout(r)));
-  const photos = Object.entries(vues).map(([nom, src]) => [nom, fetch(src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => createImageBitmap(b, { premultiplyAlpha: 'none' }))]); // un fichier se décode à part, une balise image bloquerait la page
+  // La scène se prépare sans ses photos : celles de la sortie ne partent qu'à l'approche de la fin de page
+  const charge = () => { const photos = Object.entries(vues).map(([nom, src]) => [nom, fetch(src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => createImageBitmap(b, { premultiplyAlpha: 'none' }))]); // un fichier se décode à part, une balise image bloquerait la page
   Promise.all(photos.map(p => p[1])).then(async () => {
     for (const [nom, attente] of photos) {
       const v = await attente, t = textures[nom] = g.createTexture(); await souffle();
@@ -80,11 +81,11 @@ void main(){
       [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T].forEach(w => g.texParameteri(g.TEXTURE_2D, w, g.MIRRORED_REPEAT)); if (fin) g.texParameterf(g.TEXTURE_2D, fin.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     }
     api.pret = true; auChangement?.();
-  }).catch(() => {});
+  }).catch(() => {}); };
 
   objets.sort((a, b) => (a.t !== 'facade') - (b.t !== 'facade')); // la façade d'abord : la salle n'est calculée que là où elle se voit
   const mele = (a, b, k) => a + (b - a) * k, doux = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
-  const api = { pret: false, dessine(q) {
+  const api = { pret: false, charge, dessine(q) {
     if (!api.pret || !toile.width) return;
     const L = toile.width, H2 = toile.height, juste = C => Math.max(L / C.cadre[2], H2 / C.cadre[3]), a = juste(F), b = juste(S), decale = (C, e) => { const [x, , l] = C.cadre, d = L / e / 2; return C.x - Math.min(x + l - d, Math.max(x + d, C.cx)); };
     const loin = F.z + 5.8, z = loin * (5.2 / loin) ** q - 5.8, k = doux(.35, 1, q), f = F.f * a * (S.f * b / (F.f * a)) ** k;
